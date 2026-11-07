@@ -54,3 +54,11 @@ def test_cli_exit_code_and_json_output(monkeypatch, capsys):
 
 def test_empty_registry_is_valid(tmp_path):
     assert diagnostics.check_vault({}, root=tmp_path) == {"ok": True, "checked": 0, "issues": []}
+
+
+def test_non_string_tool_names_are_diagnosed_without_crashing(tmp_path):
+    skill = make_skill(tmp_path, tools={"verify", 7, None})
+    report = diagnostics.check_vault({"test": skill}, root=tmp_path)
+    assert not report["ok"]
+    assert len(report["issues"]) == 2
+    assert all(issue["code"] == "invalid_tool" for issue in report["issues"])

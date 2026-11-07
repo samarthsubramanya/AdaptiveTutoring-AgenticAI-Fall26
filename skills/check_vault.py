@@ -44,8 +44,8 @@ def check_vault(skills: Mapping[str, Skill] | None = None,
             issue("empty_prompt", "Prompt has no instructions.")
         if not skill.description.strip():
             issue("empty_description", "Discovery description is empty.")
-        for tool in sorted(skill.allowed_tools):
-            if not TOOL_NAME.fullmatch(tool):
+        for tool in sorted(skill.allowed_tools, key=repr):
+            if not isinstance(tool, str) or not TOOL_NAME.fullmatch(tool):
                 issue("invalid_tool", "Tool name is not an identifier: " + repr(tool))
     return {"ok": not issues, "checked": checked, "issues": issues}
 
