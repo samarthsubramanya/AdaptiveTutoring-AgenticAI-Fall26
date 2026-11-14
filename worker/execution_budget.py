@@ -46,6 +46,13 @@ class ExecutionBudget:
         """
 
         for tool_name, limit in limits.items():
+            if (not isinstance(tool_name, str) or not tool_name.strip()
+                    or type(limit) is not int or limit < 0):
+                raise ValueError(
+                    "Tool limits require non-empty tool names and non-negative integer limits."
+                )
+
+        for tool_name, limit in limits.items():
             current_limit = self._tool_limits.get(tool_name)
 
             if current_limit is None:
@@ -101,6 +108,31 @@ class ExecutionBudget:
             used=used,
             remaining=limit - used,
         )
+
+    def snapshot(self, tool_names: tuple[str, ...] = ()) -> dict:
+        """Describe limits and reserved calls without consuming budget.
+
+        Unlimited calls are deliberately not counted by this budget, so
+        their usage is reported as unknown instead of an incorrect zero.
+        A returned snapshot grants no execution tools or domains.
+        """
+        if isinstance(tool_names, str):
+            raise ValueError("Provide a collection of tool names.")
+        names = set(self._tool_limits) | set(tool_names)
+        if any(not isinstance(name, str) or not name.strip() for name in names):
+            raise ValueError("Tool names must be non-empty strings.")
+        tools = []
+        for name in sorted(names):
+            limit = self.limit_for(name)
+            used = self.used_for(name) if limit is not None else None
+            tools.append({"name": name, "limited": limit is not None,
+                          "limit": limit, "used": used,
+                          "remaining": self.remaining_for(name),
+                          "exhausted": limit is not None and used >= limit})
+        return {"tools": tools,
+                "limited": sum(row["limited"] for row in tools),
+                "exhausted": sum(row["exhausted"] for row in tools),
+                "reserved_calls": sum(row["used"] or 0 for row in tools)}
 
     def limit_for(
         self,
