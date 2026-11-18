@@ -41,3 +41,12 @@ async def test_domain_counts_match_catalog():
     domains = await tools.discover_skill_domains()
     all_skills = await tools.discover_skills(limit=100)
     assert sum(d["skills"] for d in domains) == all_skills["total"]
+
+
+@pytest.mark.asyncio
+async def test_invalid_utf8_prompt_is_unavailable_instead_of_unregistered(monkeypatch):
+    def unreadable(name):
+        raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+    monkeypatch.setattr(tools, "skill_detail", unreadable)
+    result = await tools.read_skill_instructions("algebra")
+    assert result == {"status": "unavailable", "message": "Skill instructions are unavailable."}

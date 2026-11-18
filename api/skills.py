@@ -26,7 +26,7 @@ def domains():
 def detail(name: str):
     try:
         return skill_detail(name)
-    except ValueError:
-        raise HTTPException(404, "Skill not found.") from None
     except (OSError, UnicodeError):
         raise HTTPException(503, "Skill instructions are unavailable.") from None
+    except ValueError:
+        raise HTTPException(404, "Skill not found.") from None

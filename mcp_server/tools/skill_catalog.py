@@ -28,10 +28,10 @@ async def read_skill_instructions(name: str) -> dict:
         return {"status": "invalid_input", "message": "Provide a registered skill name."}
     try:
         return {"status": "ok", **skill_detail(name)}
-    except ValueError:
-        return {"status": "not_found", "message": "Skill is not registered."}
     except (OSError, UnicodeError):
         return {"status": "unavailable", "message": "Skill instructions are unavailable."}
+    except ValueError:
+        return {"status": "not_found", "message": "Skill is not registered."}
 
 
 async def discover_skill_domains() -> list[dict]:

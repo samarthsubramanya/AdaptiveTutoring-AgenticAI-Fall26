@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from tutoring.study.api import router as study_router
 from api.skills import router as skills_router
+from api.capabilities import router as capabilities_router
 from api.probability import router as probability_router
 
 from learning.config.loader import load_learning_config
@@ -60,6 +61,7 @@ app.include_router(learner_router)
 app.include_router(journey_router)
 app.include_router(probability_router)
 app.include_router(skills_router)
+app.include_router(capabilities_router)
 app.include_router(study_router)
 
 # ============================================================
