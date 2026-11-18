@@ -49,3 +49,12 @@ def test_missing_prompt_returns_service_error_without_filesystem_path(monkeypatc
 def test_api_app_includes_discovery_router():
     from api.app import app as main
     assert TestClient(main).get("/skills").status_code == 200
+
+
+def test_invalid_utf8_prompt_is_unavailable_instead_of_missing(monkeypatch):
+    def unreadable(name):
+        raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+    monkeypatch.setattr(skills, "skill_detail", unreadable)
+    response = client.get("/skills/algebra")
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Skill instructions are unavailable."
