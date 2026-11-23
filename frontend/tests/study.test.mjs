@@ -67,3 +67,13 @@ test('planner completion choices exclude active and unrelated quiz results', () 
   const rows=[{id:'a',status:'completed',collection_id:'set1'}, {id:'b',status:'active',collection_id:'set1'}, {id:'c',status:'completed',collection_id:'set2'}];
   assert.deepEqual(quizzesForTask(rows,{collection_id:'set1'}),[rows[0]]);
 });
+
+test('quiz clocks reject invalid client timestamps and never display NaN', () => {
+  const server = '2026-11-29T12:00:00Z';
+  const deadline = '2026-11-29T12:15:00Z';
+  for (const invalid of [NaN, Infinity, -Infinity, undefined, '1000']) {
+    assert.equal(quizSeconds(deadline, server, invalid, 1000), 0);
+    assert.equal(quizSeconds(deadline, server, 1000, invalid), 0);
+    assert.equal(clockLabel(invalid), '00:00');
+  }
+});
