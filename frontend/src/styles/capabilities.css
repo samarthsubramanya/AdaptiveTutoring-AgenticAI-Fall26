@@ -1,0 +1,128 @@
+.cap-library {
+  display: grid;
+  gap: 1.3rem;
+}
+.cap-stats,
+.cap-controls,
+.cap-grid {
+  display: grid;
+  gap: 1rem;
+}
+.cap-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cap-stats > div {
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e7df);
+  border-radius: 18px;
+  padding: 1rem;
+}
+.cap-stats strong,
+.cap-stats span {
+  display: block;
+}
+.cap-stats strong {
+  font-size: 1.8rem;
+}
+.cap-stats span {
+  color: var(--muted, #697267);
+  font-size: 0.85rem;
+}
+.cap-controls {
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+}
+.cap-controls label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+.cap-controls input,
+.cap-controls select {
+  min-width: 0;
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #cad4c7;
+  border-radius: 10px;
+  background: #fff;
+  color: #263329;
+}
+.cap-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cap-method {
+  text-align: left;
+  border: 1px solid #dce4d8;
+  background: #fff;
+  padding: 1.2rem;
+  border-radius: 18px;
+  min-width: 0;
+}
+.cap-method h2 {
+  text-transform: capitalize;
+  font-size: 1.1rem;
+  margin: 0.6rem 0;
+}
+.cap-method p {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.cap-method:hover,
+.cap-method:focus-visible {
+  border-color: #547a48;
+}
+.cap-health {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+.cap-ok {
+  background: #e6f2e0;
+  color: #315d26;
+}
+.cap-warning {
+  background: #fff0cf;
+  color: #765214;
+}
+.cap-error {
+  background: #fbe5df;
+  color: #863f2b;
+}
+.cap-pagination {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.cap-pagination button {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.cap-notice {
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: #fff3dc;
+  color: #725323;
+  overflow-wrap: anywhere;
+}
+.cap-inspection {
+  border: 1px solid #dce4d8;
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.4rem;
+}
+.cap-inspection code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .cap-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .cap-controls,
+  .cap-grid,
+  .cap-stats {
+    grid-template-columns: 1fr;
+  }
+}

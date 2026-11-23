@@ -6,6 +6,7 @@ export type View =
   | "history"
   | "journey"
   | "planner"
+  | "capabilities"
   | "study";
 export type Entry = {
   id: string;

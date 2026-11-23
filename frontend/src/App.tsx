@@ -18,8 +18,10 @@ import Research from "./pages/Research";
 import History from "./pages/History";
 import Planner from "./pages/Planner";
 import StudyWorkspace from "./pages/StudyWorkspace";
+import Capabilities from "./pages/Capabilities";
 
 const nav: { view: View; label: string; icon: IconName }[] = [
+  { view: "capabilities", label: "Skill library", icon: "BookOpen" },
   { view: "study", label: "Study workspace", icon: "NotebookPen" },
   { view: "overview", label: "Overview", icon: "House" },
   { view: "journey", label: "Learning journey", icon: "Sparkles" },
@@ -372,6 +374,7 @@ export default function App() {
             />
           )}
           {current.view === "research" && <Research state={research} />}
+          {current.view === "capabilities" && <Capabilities />}
           {current.view === "history" && (
             <History
               history={history}

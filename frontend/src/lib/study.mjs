@@ -70,6 +70,7 @@ export function quizSeconds(
   now = Date.now(),
 ) {
   if (!deadline) return null;
+  if (!Number.isFinite(synchronizedAt) || !Number.isFinite(now)) return 0;
   const end = Date.parse(deadline);
   const server = Date.parse(serverTime);
   if (!Number.isFinite(end) || !Number.isFinite(server)) return 0;
@@ -81,7 +82,9 @@ export function quizSeconds(
 
 export function clockLabel(seconds) {
   if (seconds === null) return "Untimed";
-  const safe = Math.max(0, Math.floor(seconds));
+  const safe = Number.isFinite(seconds)
+    ? Math.max(0, Math.floor(seconds))
+    : 0;
   return (
     String(Math.floor(safe / 60)).padStart(2, "0") +
     ":" +
