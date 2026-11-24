@@ -82,9 +82,7 @@ export function quizSeconds(
 
 export function clockLabel(seconds) {
   if (seconds === null) return "Untimed";
-  const safe = Number.isFinite(seconds)
-    ? Math.max(0, Math.floor(seconds))
-    : 0;
+  const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   return (
     String(Math.floor(safe / 60)).padStart(2, "0") +
     ":" +
@@ -112,13 +110,24 @@ export const WEEKDAYS = [
   "Sunday",
 ];
 function calendarDate(value) {
-  const date =
-    value instanceof Date ? new Date(value) : new Date(value + "T12:00:00");
-  return Number.isFinite(date.getTime()) ? date : null;
+  const suppliedDate = value instanceof Date;
+  if (
+    !suppliedDate &&
+    (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+  )
+    return null;
+  const date = suppliedDate ? new Date(value) : new Date(value + "T12:00:00");
+  if (
+    !Number.isFinite(date.getTime()) ||
+    date.getFullYear() < 1 ||
+    date.getFullYear() > 9999
+  )
+    return null;
+  return suppliedDate || dateText(date) === value ? date : null;
 }
 function dateText(date) {
   return [
-    date.getFullYear(),
+    String(date.getFullYear()).padStart(4, "0"),
     String(date.getMonth() + 1).padStart(2, "0"),
     String(date.getDate()).padStart(2, "0"),
   ].join("-");
@@ -134,7 +143,7 @@ export function shiftWeek(value, weeks) {
   const date = calendarDate(value);
   if (!date || !Number.isInteger(weeks)) return "";
   date.setDate(date.getDate() + weeks * 7);
-  return dateText(date);
+  return calendarDate(date) ? dateText(date) : "";
 }
 export function quizzesForTask(history, task) {
   return history.filter(

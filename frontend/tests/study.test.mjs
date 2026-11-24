@@ -77,3 +77,19 @@ test('quiz clocks reject invalid client timestamps and never display NaN', () =>
     assert.equal(clockLabel(invalid), '00:00');
   }
 });
+
+test('weekly navigation rejects impossible calendar dates and out-of-range shifts', () => {
+  for (const invalid of ['2026-02-30', '2026-02-29', '2026-04-31', '2026-2-03', '0000-01-01', null]) {
+    assert.equal(weekMonday(invalid), '');
+    assert.equal(shiftWeek(invalid, 1), '');
+  }
+  assert.equal(weekMonday('2028-02-29'), '2028-02-28');
+  assert.equal(weekMonday('0001-01-01'), '0001-01-01');
+  assert.equal(shiftWeek('2026-01-05', Number.MAX_SAFE_INTEGER), '');
+  assert.equal(shiftWeek('9999-12-27', 1), '');
+  const original = new Date(2026, 10, 29);
+  const timestamp = original.getTime();
+  assert.equal(weekMonday(original), '2026-11-23');
+  assert.equal(shiftWeek(original, 1), '2026-12-06');
+  assert.equal(original.getTime(), timestamp);
+});
