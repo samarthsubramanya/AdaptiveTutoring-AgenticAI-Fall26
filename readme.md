@@ -204,6 +204,8 @@ The selected tests use local fixtures or mocked external calls. Other integratio
 
 ## Documentation
 
+- [Capability library, vault audits and budget reports](docs/capability-library.md)
+
 - [Saved collections, self-check quizzes, and weekly study plans](docs/study-workspace.md)
 
 - [Skill discovery, progress reports, journal exports, and request controls](docs/discovery-progress-and-controls.md)
