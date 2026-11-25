@@ -76,7 +76,7 @@ class SecondBrainRuntime:
 
         try:
             return registry_path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
+        except OSError as exc:
             return SecondBrainError(
                 code=SecondBrainErrorCode.REGISTRY_NOT_FOUND,
                 message=f"Could not read REGISTRY.md: {exc}",
@@ -101,7 +101,7 @@ class SecondBrainRuntime:
 
         try:
             return domain_path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
+        except OSError as exc:
             return SecondBrainError(
                 code=SecondBrainErrorCode.DOMAIN_NOT_FOUND,
                 message=f"Could not read domain '{domain}': {exc}",
@@ -124,7 +124,7 @@ class SecondBrainRuntime:
 
         try:
             return index_path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
+        except OSError as exc:
             return SecondBrainError(
                 code=SecondBrainErrorCode.DOMAIN_NOT_FOUND,
                 message=(
@@ -187,7 +187,7 @@ class SecondBrainRuntime:
 
         try:
             raw_document = skill_path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
+        except OSError as exc:
             return SecondBrainError(
                 code=SecondBrainErrorCode.SKILL_PARSE_ERROR,
                 message=f"Could not read skill '{skill_id}': {exc}",
@@ -303,7 +303,7 @@ class SecondBrainRuntime:
             raw_document = skill_path.read_text(
                 encoding="utf-8"
             )
-        except (OSError, UnicodeError) as exc:
+        except OSError as exc:
             return SecondBrainError(
                 code=SecondBrainErrorCode.SKILL_PARSE_ERROR,
                 message=(
