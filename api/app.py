@@ -7,19 +7,10 @@ import json
 import statistics
 import uuid
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
-from tutoring.linear_systems_api import router as linear_systems_router
-from tutoring.learner_api import router as learner_router
-from tutoring.journey_api import router as journey_router
-
-from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, Field, field_validator
-
-from tutoring.study.api import router as study_router
-from api.skills import router as skills_router
-from api.capabilities import router as capabilities_router
-from api.probability import router as probability_router
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 from learning.config.loader import load_learning_config
 from learning.evaluation.loader import (
@@ -40,8 +31,6 @@ from observability.sinks.terminal import TerminalSink
 from observability.tracer import RuntimeTracer
 from orchestrator.orchestrator import Orchestrator
 from tasks.request import Request
-from tutoring.api import router as tutoring_router
-from tutoring.studio_api import router as studio_router
 
 
 # ============================================================
@@ -52,17 +41,7 @@ app = FastAPI(
     title="KernelAI",
     version="0.1.0",
 )
-app.include_router(tutoring_router)
-app.include_router(studio_router)
 
-
-app.include_router(linear_systems_router)
-app.include_router(learner_router)
-app.include_router(journey_router)
-app.include_router(probability_router)
-app.include_router(skills_router)
-app.include_router(capabilities_router)
-app.include_router(study_router)
 
 # ============================================================
 # API models
@@ -74,16 +53,9 @@ class SubmitRequestBody(BaseModel):
     HTTP payload for submitting a KernelAI Request.
     """
 
-    model_config = ConfigDict(extra="forbid")
-    query: str = Field(min_length=1, max_length=5000, strict=True)
-
-    @field_validator("query")
-    @classmethod
-    def meaningful_query(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Enter a research question.")
-        return value
+    query: str = Field(
+        min_length=1,
+    )
 
 
 class RequestRecord(BaseModel):
@@ -173,25 +145,6 @@ request_store: dict[
 # IDs currently owned by submitted/waiting/running Requests.
 
 active_request_ids: set[str] = set()
-
-# Keep strong references until completion so cancellation owns the same task.
-request_tasks: dict[str, asyncio.Task] = {}
-
-
-def finish_request(task: asyncio.Task, request_id: str) -> None:
-    if request_tasks.get(request_id) is task:
-        request_tasks.pop(request_id, None)
-    active_request_ids.discard(request_id)
-    record = request_store.get(request_id)
-    if task.cancelled():
-        if record is not None and record.status in {"submitted", "running"}:
-            record.status = "cancelled"
-    else:
-        error = task.exception()
-        if error is not None and record is not None:
-            record.status = "failed"
-            record.error = "Request execution failed."
-
 
 
 # ============================================================
@@ -438,9 +391,11 @@ async def submit_request(
         request_id
     ] = record
 
-    task = asyncio.create_task(execute_request(request))
-    request_tasks[request_id] = task
-    task.add_done_callback(lambda done: finish_request(done, request_id))
+    asyncio.create_task(
+        execute_request(
+            request
+        )
+    )
 
     return record
 
@@ -1163,67 +1118,3 @@ async def get_dashboard_learning() -> dict[str, Any]:
     """
 
     return build_learning_dashboard()
-
-
-@app.get("/observability/summary")
-async def get_event_summary(component: str | None = None, request_id: str | None = None):
-    """Counts from the retained live trace, optionally filtered by component/request."""
-    from observability.summary import summarize_events
-    return summarize_events(frontend_sink.get_events(), component=component, request_id=request_id)
-
-
-@app.get("/runtime")
-async def get_runtime_status():
-    """Local process status, not a probe of external model/database services."""
-    from skills.check_vault import check_vault
-    report = check_vault()
-    return {
-        "admission": orchestrator.status(),
-        "request_records": len(request_store),
-        "trace": {"retained_events": len(frontend_sink.get_events()),
-                  "capacity": frontend_sink.max_events},
-        "skills": {"ok": report["ok"], "registered": report["checked"],
-                   "issues": report["issues"]},
-        "external_services_checked": False,
-    }
-
-
-RequestStatus = Literal["submitted", "running", "completed", "failed", "cancelled"]
-
-
-@app.get("/requests")
-async def list_request_records(status: RequestStatus | None = None,
-                               q: str = Query(default="", max_length=200),
-                               offset: int = Query(default=0, ge=0),
-                               limit: int = Query(default=25, ge=1, le=100)):
-    """Newest-first request discovery without loading results or event payloads."""
-    rows = [record for record in reversed(list(request_store.values()))
-            if (status is None or record.status == status)
-            and (not q.strip() or q.casefold().strip() in record.query.casefold()
-                 or q.casefold().strip() in record.request_id.casefold())]
-    return {"items": [{"request_id": row.request_id, "query": row.query,
-                       "status": row.status} for row in rows[offset:offset + limit]],
-            "total": len(rows), "offset": offset, "limit": limit}
-
-
-@app.post("/requests/{request_id}/cancel", response_model=RequestRecord)
-async def cancel_request(request_id: str):
-    """Cancel queued/running work; completed results remain immutable."""
-    record = require_request(request_id)
-    if record.status == "cancelled":
-        return record
-    if record.status in {"completed", "failed"}:
-        raise HTTPException(409, "This request has already finished.")
-    task = request_tasks.get(request_id)
-    if task is None or task.done():
-        raise HTTPException(409, "This request is no longer cancellable.")
-    task.cancel()
-    try:
-        await task
-    except asyncio.CancelledError:
-        pass
-    # Covers cancellation before execute_request has entered its try/finally.
-    if task.cancelled():
-        record.status = "cancelled"
-        active_request_ids.discard(request_id)
-    return record
