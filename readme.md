@@ -34,7 +34,7 @@ The tutor moves from difficulty to a simpler prerequisite, then returns the lear
 | **Math studio** | Individual answer checks, guided algebra, custom symbolic problems, and subject-specific practice. |
 | **Research desk** | Web research through the Supervisor, task workers, and MCP tools, with task activity and reconnectable request tracking. |
 | **Practice journal** | Browser-local check history, export, and a view of the server-backed learner record. |
-| **Probability Lab** | Coin and dice experiments, theoretical distributions, simulation results, and convergence charts in Streamlit. |
+| **Probability Lab** | Coin and dice experiments, sampling without replacement, theoretical distributions, simulation results, and convergence charts in Streamlit. |
 | **Observability** | Request, task, worker, and tool events, execution traces, and runtime status. |
 | **Offline learning** | Trace evaluation, policy inspection, and candidate generation with explicit manual release. |
 
@@ -56,7 +56,7 @@ Deterministic tools check mathematical answers independently of model-generated 
 | **Statistics** | Descriptive measures with explicit population/sample conventions, including variance and standard deviation. |
 | **Geometry** | Area, perimeter, circles, Pythagorean theorem, triangle angles, and coordinate geometry. |
 | **Linear systems** | Two-variable systems, exact answer checking, hints, and worked elimination steps. |
-| **Probability** | Interactive coin and dice simulations and comparison with theoretical distributions. |
+| **Probability** | Interactive coin, dice, and without-replacement sampling simulations and comparison with theoretical distributions. |
 
 Custom LLM-assisted algebra includes interpretation review before verification. The mathematical checker verifies the reviewed expression or equation; model explanations and word-problem translations are not automatically certified. Probability simulations are separate from the scored tutoring journeys.
 
