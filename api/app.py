@@ -9,8 +9,14 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from tutoring.linear_systems_api import router as linear_systems_router
+from tutoring.learner_api import router as learner_router
+from tutoring.journey_api import router as journey_router
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+
+from api.probability import router as probability_router
 
 from learning.config.loader import load_learning_config
 from learning.evaluation.loader import (
@@ -31,6 +37,8 @@ from observability.sinks.terminal import TerminalSink
 from observability.tracer import RuntimeTracer
 from orchestrator.orchestrator import Orchestrator
 from tasks.request import Request
+from tutoring.api import router as tutoring_router
+from tutoring.studio_api import router as studio_router
 
 
 # ============================================================
@@ -41,7 +49,14 @@ app = FastAPI(
     title="KernelAI",
     version="0.1.0",
 )
+app.include_router(tutoring_router)
+app.include_router(studio_router)
 
+
+app.include_router(linear_systems_router)
+app.include_router(learner_router)
+app.include_router(journey_router)
+app.include_router(probability_router)
 
 # ============================================================
 # API models
