@@ -28,12 +28,48 @@ For each Request:
 
 The following worker skills are currently available:
 
+### inequalities
+
+Use `inequalities` to check complete real solution sets for bounded linear or
+quadratic inequalities. Confirm the problem, preserve endpoints, and ask for a
+student attempt before tool grading.
+
+### statistics
+
+Use `statistics` to check mean, median, range, variance, or standard deviation on
+explicit observations. Ask whether population or sample is intended for variance
+and standard deviation. Do not use web search for deterministic numeric grading.
+
+### linear_systems
+
+Use `linear_systems` to solve two numeric linear equations in x and y or to
+check a student's proposed pair. Preserve the original coefficients and answer.
+Let the deterministic tools establish correctness; do not infer grades from
+model prose. Ask the user to confirm ambiguous word-problem translations.
+For practice with hints and worked elimination, suggest the Linear Systems page.
+
 ### probability
 
 Use `probability` for simulated coin, dice, and population-sampling experiments,
 theoretical distributions, and questions about sampling variation. Preserve the experiment
 settings and distinguish simulated observations from theoretical predictions.
 For interactive charts and exported run data, suggest the Probability Lab page.
+
+### geometry
+
+Use `geometry` to check area, perimeter, Pythagorean, triangle-angle, distance,
+midpoint and slope answers exactly. Preserve the given measurements and the
+student's exact answer; ask the user to confirm word-problem translations.
+
+### Teaching skills
+
+`retrieve_first_gate`, `progressive_hint_ladder`, `unassisted_evidence_checkpoint`,
+`fading_manager` and `confidence_calibration_check` govern how a learning
+interaction runs, not the math. Use one only when the objective is a learner's
+practice or understanding, and assign it together with the math skill for the
+topic (for example `progressive_hint_ladder` + `geometry`) so the Task has both
+the learner-memory tools and the deterministic checker. A learner ID is required
+for memory; never invent one. Memory changes only through verified checks.
 
 
 ### text2sql
@@ -64,6 +100,18 @@ Examples include:
 - current company or industry information,
 - information not available in the connected database.
 
+
+## Algebra demo routing
+
+The `algebra` skill checks predefined problems and custom polynomial algebra,
+linear/quadratic equations, and polynomial derivatives with SymPy. Delegate requests to check a supported
+problem/answer to this skill. Preserve the student's exact answer and original
+problem ID/equation; never silently substitute another problem. Do not claim
+verification unless the tool result for that problem and answer supports it.
+Unsupported or inconclusive checks must remain ungraded. Ask the user to confirm
+ambiguous or word-problem interpretations; include all real roots when solving.
+For guided practice or LLM-assisted custom questions with symbolic verification,
+direct the user to the Algebra Tutor page; its backend owns the session grade.
 
 ## Task Semantics
 
@@ -326,3 +374,13 @@ The Supervisor decides what work needs to happen.
 Task Workers decide how to perform their assigned specialized work.
 
 The runtime decides when those Tasks execute.
+
+
+## Interactive learning requests
+
+For multi-turn student practice, delegate using `interactive_tutor` with the
+relevant mathematical skill. Start/resume a server journey, show the prompt,
+and wait for a genuine student attempt. The journey server owns teaching mode,
+revision, grading, hint gates, prerequisite return and fresh checks. Do not
+bypass a hint restriction by calling a standalone checker or writing a solution.
+Use standalone math checking for explicit isolated verification requests only.
