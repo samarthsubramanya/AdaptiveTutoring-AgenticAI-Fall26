@@ -484,12 +484,15 @@ export default function Practice({
                       }}
                     >
                       <option value="mean">Mean</option>
-                      <option value="median">Median</option>
+                      <option value="median">Median (Q2)</option>
                       <option value="range">Range</option>
                       <option value="variance">Variance</option>
                       <option value="standard_deviation">
                         Standard deviation
                       </option>
+                      <option value="q1">First quartile (Q1)</option>
+                      <option value="q3">Third quartile (Q3)</option>
+                      <option value="iqr">Interquartile range (IQR)</option>
                     </select>
                   </label>
                   <label>
@@ -506,6 +509,14 @@ export default function Practice({
                     </select>
                   </label>
                 </div>
+                {["median", "q1", "q3", "iqr"].includes(metric) && (
+                  <p className="fine-print">
+                    Quartiles: Q1 and Q3 are the medians of the lower and upper
+                    halves of the sorted data. With an odd count, the median is
+                    left out of both halves. Q2 is the median. Quartiles need at
+                    least two values.
+                  </p>
+                )}
               </div>
             )}
             {subject === "geometry" && geometryProblem && (
@@ -617,7 +628,7 @@ export default function Practice({
                     {subject === "inequalities"
                       ? "Write the full answer in interval notation."
                       : subject === "statistics"
-                        ? "A number, fraction, or numeric square root is welcome."
+                        ? "A fraction, numeric square root, or decimal rounded to the places you choose, e.g. 2.14."
                         : subject === "geometry"
                           ? "Exact is best: 9*pi, 3*sqrt(2), 7/2, (4, 2) or undefined."
                           : "Enter your value for x."}
@@ -813,8 +824,8 @@ export default function Practice({
             {subject === "geometry" && <code>28.27 ✓ · 28.2 ✗ for 9π</code>}
             {subject === "statistics" && (
               <p className="fine-print">
-                Numeric answers use a relative tolerance of 0.0001%, with a
-                minimum absolute tolerance of 1e-8.
+                A decimal counts if it is correctly rounded to the places you
+                give: 2.29 ✓ · 2.28 ✗ for √5.25.
               </p>
             )}
           </section>

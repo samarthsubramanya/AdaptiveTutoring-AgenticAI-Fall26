@@ -87,7 +87,10 @@ def solve(spec: InequalitySpec) -> dict:
             if linear else "Move everything to one side, locate the roots, and test the sign between them.")
     segments = []
     for part in solution.args if isinstance(solution, sp.Union) else [solution]:
-        if isinstance(part, sp.Interval):
+        if isinstance(part, sp.FiniteSet):  # an isolated point is a zero-width closed segment
+            segments += [{"low": float(p), "high": float(p), "left_open": False, "right_open": False}
+                         for p in sorted(part)]
+        elif isinstance(part, sp.Interval):
             segments.append({"low": None if part.start == -sp.oo else float(part.start),
                              "high": None if part.end == sp.oo else float(part.end),
                              "left_open": bool(part.left_open), "right_open": bool(part.right_open)})

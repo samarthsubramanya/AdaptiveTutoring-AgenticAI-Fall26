@@ -62,7 +62,7 @@ def evaluate(skill: str, spec: dict[str, Any], answer: str) -> tuple[dict, str, 
         ladder = ("Decide which observations the measure uses, and whether their order matters.",
                   summary["hint"],
                   f"There are {summary['count']} observations; in order they are {ordered}. Apply the previous step to these values.")
-        topic = "statistics.spread" if s.metric in {"variance", "standard_deviation"} else "statistics.center"
+        topic = "statistics.spread" if s.metric in {"variance", "standard_deviation", "iqr"} else "statistics.center"
         label = f"{s.metric.replace('_', ' ')} of {', '.join(s.values)} ({s.convention})"
         return (verify_statistic(s, answer) if answer else {}), topic, label, ladder
     if skill == "algebra":

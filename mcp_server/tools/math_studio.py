@@ -3,7 +3,7 @@
 from typing import Literal
 
 from tutoring.inequalities import InequalitySpec, verify as check_inequality
-from tutoring.statistics import StatisticsSpec, verify as check_statistic
+from tutoring.statistics import Metric, StatisticsSpec, verify as check_statistic
 
 
 async def verify_inequality_answer(expression: str, answer: str,
@@ -21,11 +21,13 @@ async def verify_inequality_answer(expression: str, answer: str,
 
 
 async def verify_statistics_answer(values: list[str], answer: str,
-                                    metric: Literal["mean", "median", "range", "variance", "standard_deviation"] = "mean",
+                                    metric: Metric = "mean",
                                     convention: Literal["population", "sample"] = "population") -> dict:
     """Check a statistic on 1–100 rational observations; ask which variance convention applies.
 
-    Grading uses exact arithmetic plus the documented rounding tolerance.
+    Metrics: mean, median (Q2), range, variance, standard_deviation, q1, q3, iqr.
+    Quartiles use the median of each half; with an odd count the median is left out of both halves.
+    Grading uses exact arithmetic; a decimal is accepted when correctly rounded to the places given.
     This tool does not support inferential tests, correlations, or causal claims.
     """
     try:
