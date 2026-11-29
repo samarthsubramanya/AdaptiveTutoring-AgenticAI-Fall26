@@ -154,6 +154,9 @@ def test_other_skills_route_to_their_topics():
     assert result["topic"] == "inequalities.quadratic" and result["learning"]["independent"]
     stats = {"values": ["2", "4", "4", "6"], "metric": "variance", "convention": "population"}
     assert client.post("/learners/ana/check", json={"skill": "statistics", "spec": stats, "answer": "2"}).json()["topic"] == "statistics.spread"
+    for metric, answer, topic in (("iqr", "2", "statistics.spread"), ("q1", "3", "statistics.center")):
+        checked = client.post("/learners/ana/check", json={"skill": "statistics", "spec": {**stats, "metric": metric}, "answer": answer}).json()
+        assert checked["topic"] == topic and checked["verification"]["status"] == "correct"
     system = {"equations": [{"a": "1", "b": "1", "c": "3"}, {"a": "1", "b": "-1", "c": "1"}]}
     assert client.post("/learners/ana/check", json={"skill": "linear_systems", "spec": system, "answer": "(2, 1)"}).json()["verification"]["status"] == "correct"
 
