@@ -1,3 +1,4 @@
+import StudySummary from "../components/study/StudySummary";
 import { useState } from "react";
 import CollectionsWorkspace from "../components/study/CollectionsWorkspace";
 import QuizWorkspace from "../components/study/QuizWorkspace";
@@ -37,6 +38,7 @@ export default function StudyWorkspace({ learnerId }: { learnerId: string }) {
           Weekly planner
         </button>
       </nav>
+      <StudySummary learnerId={learnerId} section={tab} />
       {tab === "collections" && (
         <CollectionsWorkspace learnerId={learnerId} openQuiz={openQuiz} />
       )}

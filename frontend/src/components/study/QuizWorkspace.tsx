@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import {
   clockLabel,
+  downloadStudyResource,
   quizSeconds,
   saveJsonFile,
   studyPath,
@@ -443,6 +444,20 @@ export default function QuizWorkspace({
               onClick={() => saveJsonFile(quiz, "self-check-results.json")}
             >
               Export results
+            </button>
+            <button
+              className="text-button"
+              disabled={busy}
+              onClick={() =>
+                void run(() =>
+                  downloadStudyResource(
+                    base + "/" + quiz.id + "/results.csv",
+                    "self-check-results.csv",
+                  ),
+                )
+              }
+            >
+              Export CSV
             </button>
           </div>
           <div className="study-stat-grid">

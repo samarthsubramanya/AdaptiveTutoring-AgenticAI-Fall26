@@ -204,6 +204,8 @@ The selected tests use local fixtures or mocked external calls. Other integratio
 
 ## Documentation
 
+- [Saved collections, self-check quizzes, and weekly study plans](docs/study-workspace.md)
+
 - [Skill discovery, progress reports, journal exports, and request controls](docs/discovery-progress-and-controls.md)
 
 - [Interactive tutoring verification](docs/interactive-tutoring-verification.md)

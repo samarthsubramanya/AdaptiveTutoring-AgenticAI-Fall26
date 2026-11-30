@@ -114,3 +114,41 @@ export type StudyPlan = {
   }[];
   scope: string;
 };
+
+export type StudyOverview = {
+  collections: { active: number; archived: number };
+  quizzes: {
+    active: number;
+    completed: number;
+    expired: number;
+    abandoned: number;
+  };
+  planning: {
+    weeks: number;
+    sessions: number;
+    completed_sessions: number;
+    planned_minutes: number;
+    completed_target_minutes: number;
+  };
+  performance: {
+    window_limit: number;
+    quizzes: number;
+    questions: number;
+    correct: number;
+    percent: number | null;
+    topics: {
+      topic: string;
+      total: number;
+      correct: number;
+      unanswered: number;
+    }[];
+  };
+  trend: {
+    id: string;
+    title: string;
+    ended: string;
+    status: string;
+    percent: number;
+  }[];
+  scope: string;
+};

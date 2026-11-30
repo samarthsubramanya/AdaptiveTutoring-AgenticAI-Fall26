@@ -139,3 +139,24 @@ export function quizzesForTask(history, task) {
       quiz.status === "completed" && quiz.collection_id === task.collection_id,
   );
 }
+
+export async function downloadStudyResource(path, filename) {
+  const base = import.meta.env?.VITE_API_BASE || "/api";
+  const response = await fetch(base + path);
+  if (!response.ok) {
+    let message = "The study export is unavailable. Refresh and try again.";
+    try {
+      const data = await response.json();
+      if (typeof data.detail === "string") message = data.detail;
+    } catch {
+      /* Preserve the actionable fallback. */
+    }
+    throw new Error(message);
+  }
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

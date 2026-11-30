@@ -11,6 +11,7 @@ from tutoring.study.database import StudyConflict, StudyDatabase
 from tutoring.study.models import Archive, Clone, CollectionEdit, CollectionInput, QuizStart, QuizAnswer, Revision
 from tutoring.study.quizzes import QuizStore
 from tutoring.study.planner import PlannerStore
+from tutoring.study.reports import StudyReports, plan_calendar, plan_csv, quiz_csv
 from tutoring.study.models import PlanStart, PlanRename, PlanCopy, TaskAdd, TaskDone
 
 
@@ -37,6 +38,7 @@ def create_router(database: StudyDatabase):
     collections = CollectionStore(database)
     quizzes = QuizStore(database)
     planner = PlannerStore(database)
+    reports = StudyReports(database)
 
     @router.get("/catalog")
     def problem_catalog(q: str = Query(default="", max_length=200),
@@ -148,6 +150,34 @@ def create_router(database: StudyDatabase):
     @router.post("/{learner}/plans/{identifier}/copy", status_code=201)
     def copy_plan(learner: str, identifier: str, body: PlanCopy):
         return call(planner.copy_week, learner, identifier, str(body.week_start))
+
+    @router.get("/{learner}/overview")
+    def study_overview(learner: str):
+        return call(reports.overview, learner)
+
+    @router.get("/{learner}/export")
+    def export_workspace(learner: str):
+        document = call(reports.export, learner)
+        return Response(json.dumps(document, ensure_ascii=False, indent=2), media_type="application/json",
+                        headers={"Content-Disposition": 'attachment; filename="study-report.json"', "Cache-Control": "no-store"})
+
+    @router.get("/{learner}/quizzes/{identifier}/results.csv")
+    def export_quiz_csv(learner: str, identifier: str):
+        quiz = call(quizzes.get, learner, identifier)
+        return Response(call(quiz_csv, quiz), media_type="text/csv",
+                        headers={"Content-Disposition": 'attachment; filename="self-check-results.csv"', "Cache-Control": "no-store"})
+
+    @router.get("/{learner}/plans/{identifier}/schedule.csv")
+    def export_plan_csv(learner: str, identifier: str):
+        plan = call(planner.get, learner, identifier)
+        return Response(plan_csv(plan), media_type="text/csv",
+                        headers={"Content-Disposition": 'attachment; filename="study-schedule.csv"', "Cache-Control": "no-store"})
+
+    @router.get("/{learner}/plans/{identifier}/calendar.ics")
+    def export_calendar(learner: str, identifier: str):
+        plan = call(planner.get, learner, identifier)
+        return Response(plan_calendar(plan), media_type="text/calendar",
+                        headers={"Content-Disposition": 'attachment; filename="study-calendar.ics"', "Cache-Control": "no-store"})
 
     return router
 

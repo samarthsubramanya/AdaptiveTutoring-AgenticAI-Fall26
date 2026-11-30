@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../lib/api";
 import {
   quizzesForTask,
+  downloadStudyResource,
   saveJsonFile,
   shiftWeek,
   studyPath,
@@ -355,6 +356,34 @@ export default function PlannerWorkspace({
                 }
               >
                 Export plan JSON
+              </button>
+              <button
+                className="text-button"
+                disabled={busy}
+                onClick={() =>
+                  void run(() =>
+                    downloadStudyResource(
+                      base + "/" + plan.id + "/schedule.csv",
+                      "study-schedule.csv",
+                    ),
+                  )
+                }
+              >
+                Export schedule CSV
+              </button>
+              <button
+                className="text-button"
+                disabled={busy}
+                onClick={() =>
+                  void run(() =>
+                    downloadStudyResource(
+                      base + "/" + plan.id + "/calendar.ics",
+                      "study-calendar.ics",
+                    ),
+                  )
+                }
+              >
+                Add to calendar (.ics)
               </button>
             </div>
             {!collections.length && (

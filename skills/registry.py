@@ -30,6 +30,12 @@ class Skill:
 
 
 SKILLS: dict[str, Skill] = {
+    "study_workspace": Skill(
+        name="study_workspace",
+        description="Read saved practice collections, self-check state and weekly study plans without changing grades.",
+        path=SKILLS_DIR / "study_workspace.md",
+        allowed_tools={"get_study_overview", "list_practice_collections", "get_self_check", "get_study_week"},
+    ),
     "equation_solving": Skill(name="equation_solving", description="Mathematics: solve confirmed polynomial equations using deterministic verification.",
         path=SKILLS_DIR.parent / "vault/skills/math/equation-solving/equation-solving.md", allowed_tools={"verify_symbolic_answer"}),
     "factoring": Skill(name="factoring", description="Mathematics: check factored form using deterministic verification.",

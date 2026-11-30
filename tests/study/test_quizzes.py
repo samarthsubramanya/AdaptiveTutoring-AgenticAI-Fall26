@@ -183,3 +183,33 @@ def test_quiz_api_hides_scores_and_rejects_client_grades(study_db, setup_quiz):
     assert final.status_code == 200 and final.json()["score"]["correct"] == 1
     assert client.get(base + "?status=completed").json()[0]["status"] == "completed"
     assert client.get(base + "?status=unknown").status_code == 422
+
+
+@pytest.mark.parametrize("item_id,answer", [
+    ("linear-05", "3/2"),
+    ("stats-center-1", "3"),
+    ("stats-spread-1", "8/3"),
+    ("ineq-linear-1", "(-inf, 3]"),
+    ("ineq-quadratic-1", "(-inf, -1] U [1, inf)"),
+    ("geo-measure-1", "12"),
+    ("geo-pythagoras-1", "5"),
+    ("geo-coordinate-1", "5"),
+    ("geo-angles-1", "89"),
+    ("systems-1", "(1, 2)"),
+])
+def test_quiz_uses_shared_verifiers_across_every_supported_subject(study_db, item_id, answer):
+    collection = CollectionStore(study_db).create(OWNER, {"title": "Subject check", "item_ids": [item_id]})
+    quizzes = QuizStore(study_db)
+    state = quizzes.start(OWNER, collection["id"])
+    state = quizzes.answer(OWNER, state["id"], 0, item_id, answer)
+    result = quizzes.finish(OWNER, state["id"], state["revision"])
+    assert result["score"]["correct"] == 1
+
+
+def test_active_quiz_limit_releases_after_submission(setup_quiz):
+    quizzes, collection = setup_quiz
+    sessions = [quizzes.start(OWNER, collection["id"]) for _ in range(10)]
+    with pytest.raises(StudyConflict):
+        quizzes.start(OWNER, collection["id"])
+    quizzes.finish(OWNER, sessions[0]["id"], 0)
+    assert quizzes.start(OWNER, collection["id"])["status"] == "active"
