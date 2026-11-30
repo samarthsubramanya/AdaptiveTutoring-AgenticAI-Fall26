@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Icon from "../components/Icon";
 import { api } from "../lib/api";
+import { filterHistory, journalSummary, outcome } from "../lib/journal.mjs";
 import type { Entry, Profile, Subject } from "../lib/types";
 
 const supportLabel = {
@@ -19,6 +20,26 @@ export default function History({
   open: (s: Subject) => void;
   learnerId: string;
 }) {
+  const [query, setQuery] = useState("");
+  const [topic, setTopic] = useState("");
+  const [status, setStatus] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const visible: Entry[] = filterHistory(history, {
+    query,
+    topic,
+    status,
+    from,
+    to,
+  });
+  const summary = journalSummary(visible);
+  function resetFilters() {
+    setQuery("");
+    setTopic("");
+    setStatus("");
+    setFrom("");
+    setTo("");
+  }
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profileError, setProfileError] = useState("");
   useEffect(() => {
@@ -131,7 +152,78 @@ export default function History({
               Clear browser history
             </button>
           </div>
-          {history.map((entry) => (
+          <div
+            className="journal-filters"
+            role="search"
+            aria-label="Filter practice journal"
+          >
+            <label>
+              Search problems or answers
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search your checks"
+              />
+            </label>
+            <label>
+              Subject
+              <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+                <option value="">All subjects</option>
+                <option value="algebra">Algebra</option>
+                <option value="inequalities">Inequalities</option>
+                <option value="statistics">Statistics</option>
+                <option value="geometry">Geometry</option>
+              </select>
+            </label>
+            <label>
+              Outcome
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
+                <option value="">All outcomes</option>
+                <option value="correct">Verified</option>
+                <option value="incorrect">Try again</option>
+                <option value="ungraded">Not graded</option>
+              </select>
+            </label>
+            <label>
+              From
+              <input
+                type="date"
+                value={from}
+                onChange={(e) => setFrom(e.target.value)}
+              />
+            </label>
+            <label>
+              Through
+              <input
+                type="date"
+                value={to}
+                min={from || undefined}
+                onChange={(e) => setTo(e.target.value)}
+              />
+            </label>
+            <button className="text-button" onClick={resetFilters}>
+              Reset filters
+            </button>
+          </div>
+          <p className="fine-print" role="status" aria-live="polite">
+            Showing {visible.length} of {history.length} checks:{" "}
+            {summary.correct} verified, {summary.incorrect} to retry,{" "}
+            {summary.ungraded} not graded.
+          </p>
+          {from && to && from > to && (
+            <p role="alert">Choose an end date on or after the start date.</p>
+          )}
+          {!visible.length && (
+            <p className="record-empty">
+              No checks match these filters. Try another search or reset the
+              filters.
+            </p>
+          )}
+          {visible.map((entry) => (
             <div className="history-row" key={entry.id}>
               <span className={`history-status ${entry.status}`}>
                 <Icon
@@ -145,9 +237,7 @@ export default function History({
                 <p>Your answer: {entry.answer}</p>
               </div>
               <div className="history-date">
-                <span>
-                  {entry.status === "correct" ? "Verified" : "Try again"}
-                </span>
+                <span>{outcome(entry.status)}</span>
                 <time dateTime={entry.date}>
                   {new Date(entry.date).toLocaleString(undefined, {
                     month: "short",

@@ -2743,3 +2743,34 @@ nav a.active svg {
   margin-top: 22px;
   font-size: 11px;
 }
+
+.journal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: end;
+  margin: 20px 0 12px;
+}
+.journal-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 150px;
+  font-size: 13px;
+}
+.journal-filters input,
+.journal-filters select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 9px;
+  min-width: 0;
+  width: 100%;
+}
+.journal-filters input:focus-visible,
+.journal-filters select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
