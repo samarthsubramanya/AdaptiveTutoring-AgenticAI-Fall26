@@ -70,3 +70,47 @@ export type StudyQuiz = QuizSummary & {
     unanswered: number;
   }[];
 };
+
+export type StudyTask = {
+  id: string;
+  collection_id: string;
+  collection_title: string;
+  collection_archived: boolean;
+  day: number;
+  date: string;
+  minutes: number;
+  note: string;
+  completed: boolean;
+  completed_at: string | null;
+  completion_source: "self_report" | "quiz" | null;
+  quiz_id: string | null;
+};
+export type TaskInput = {
+  collection_id: string;
+  day: number;
+  minutes: number;
+  note: string;
+};
+export type StudyPlan = {
+  id: string;
+  title: string;
+  week_start: string;
+  revision: number;
+  tasks: StudyTask[];
+  summary: {
+    tasks: number;
+    completed: number;
+    planned_minutes: number;
+    completed_planned_minutes: number;
+    remaining_planned_minutes: number;
+    active_days: number;
+  };
+  days: {
+    day: number;
+    date: string;
+    tasks: number;
+    completed: number;
+    planned_minutes: number;
+  }[];
+  scope: string;
+};

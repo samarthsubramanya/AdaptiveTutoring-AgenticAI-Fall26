@@ -9,12 +9,18 @@ import {
 } from "../../lib/study.mjs";
 import type { Collection, QuizSummary, StudyQuiz } from "../../lib/studyTypes";
 
-export default function QuizWorkspace({ learnerId }: { learnerId: string }) {
+export default function QuizWorkspace({
+  learnerId,
+  initialCollectionId = "",
+}: {
+  learnerId: string;
+  initialCollectionId?: string;
+}) {
   const base = studyPath(learnerId, "/quizzes");
   const [collections, setCollections] = useState<Collection[]>([]);
   const [history, setHistory] = useState<QuizSummary[]>([]);
   const [quiz, setQuiz] = useState<StudyQuiz | null>(null);
-  const [collectionId, setCollectionId] = useState("");
+  const [collectionId, setCollectionId] = useState(initialCollectionId);
   const [minutes, setMinutes] = useState("15");
   const [shuffle, setShuffle] = useState(true);
   const [index, setIndex] = useState(0);

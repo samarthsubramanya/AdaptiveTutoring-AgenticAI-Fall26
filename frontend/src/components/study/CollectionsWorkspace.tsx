@@ -15,8 +15,10 @@ import CollectionEditor from "./CollectionEditor";
 
 export default function CollectionsWorkspace({
   learnerId,
+  openQuiz,
 }: {
   learnerId: string;
+  openQuiz: (id: string) => void;
 }) {
   const [catalog, setCatalog] = useState<StudyCatalog | null>(null);
   const [collections, setCollections] = useState<Collection[]>([]);
@@ -268,6 +270,15 @@ export default function CollectionsWorkspace({
               </ol>
             </details>
             <div className="study-inline-actions">
+              {!row.archived && (
+                <button
+                  className="text-button"
+                  disabled={busy}
+                  onClick={() => openQuiz(row.id)}
+                >
+                  Start self-check
+                </button>
+              )}
               {!row.archived && (
                 <button
                   className="text-button"

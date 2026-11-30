@@ -50,3 +50,20 @@ test('unsaved quiz drafts distinguish blank unchanged and edited answers', () =>
   assert.deepEqual(unsavedQuizAnswers(items,{a:' 6 ',b:'3',c:''}),['b','c']);
   assert.deepEqual(unsavedQuizAnswers(items,{}),[]);
 });
+
+
+const {weekMonday, shiftWeek, quizzesForTask} = await import('../src/lib/study.mjs');
+
+test('weekly planner normalizes Sunday and crosses year boundaries correctly', () => {
+  assert.equal(weekMonday('2026-11-29'), '2026-11-23');
+  assert.equal(weekMonday('2026-11-23'), '2026-11-23');
+  assert.equal(shiftWeek('2026-12-28', 1), '2027-01-04');
+  assert.equal(shiftWeek('2026-01-05', -1), '2025-12-29');
+  assert.equal(weekMonday(''), '');
+  assert.equal(shiftWeek('not a date', 1), '');
+});
+
+test('planner completion choices exclude active and unrelated quiz results', () => {
+  const rows=[{id:'a',status:'completed',collection_id:'set1'}, {id:'b',status:'active',collection_id:'set1'}, {id:'c',status:'completed',collection_id:'set2'}];
+  assert.deepEqual(quizzesForTask(rows,{collection_id:'set1'}),[rows[0]]);
+});

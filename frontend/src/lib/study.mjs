@@ -98,3 +98,44 @@ export function unsavedQuizAnswers(items, drafts) {
     )
     .map((item) => item.id);
 }
+
+export const WEEKDAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+function calendarDate(value) {
+  const date =
+    value instanceof Date ? new Date(value) : new Date(value + "T12:00:00");
+  return Number.isFinite(date.getTime()) ? date : null;
+}
+function dateText(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+/** @param {string | Date} [value] */
+export function weekMonday(value = new Date()) {
+  const date = calendarDate(value);
+  if (!date) return "";
+  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  return dateText(date);
+}
+export function shiftWeek(value, weeks) {
+  const date = calendarDate(value);
+  if (!date || !Number.isInteger(weeks)) return "";
+  date.setDate(date.getDate() + weeks * 7);
+  return dateText(date);
+}
+export function quizzesForTask(history, task) {
+  return history.filter(
+    (quiz) =>
+      quiz.status === "completed" && quiz.collection_id === task.collection_id,
+  );
+}

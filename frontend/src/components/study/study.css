@@ -353,3 +353,148 @@
     flex-wrap: wrap;
   }
 }
+
+.study-week-picker {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.study-week-picker label,
+.study-plan-title label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+}
+.study-plan-title {
+  display: flex;
+  align-items: end;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.study-plan-title label {
+  flex: 1 1 220px;
+}
+.study-week-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.study-day {
+  background: #eef3eb;
+  border-radius: 14px;
+  padding: 16px;
+}
+.study-day > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.study-day h2 {
+  font-size: 15px;
+}
+.study-day > header small {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+}
+.study-day > header > span {
+  font-size: 12px;
+}
+.study-task {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+.study-task.done {
+  border-color: #bbd2b9;
+}
+.study-task h3 {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.study-task .study-heading {
+  display: block;
+  margin-bottom: 10px;
+}
+.study-task .study-heading > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.study-task > p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.study-task .text-button {
+  font-size: 11px;
+}
+.study-completed-label {
+  color: var(--green);
+}
+.study-completion-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  margin: 12px 0;
+}
+.study-completion-choice select {
+  padding: 8px;
+  font-size: 12px;
+  width: 100%;
+}
+.study-day-empty {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 18px 0;
+}
+.study-saved-weeks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.study-saved-weeks button {
+  background: #f7faf4;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: start;
+}
+.study-saved-weeks button.active {
+  border-color: var(--green);
+}
+.study-saved-weeks strong {
+  font-size: 13px;
+}
+.study-saved-weeks span {
+  font-size: 11px;
+  color: var(--muted);
+}
+@media (max-width: 1000px) {
+  .study-week-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .study-week-grid {
+    grid-template-columns: 1fr;
+  }
+  .study-week-picker .secondary {
+    padding: 10px;
+  }
+  .study-plan-title {
+    align-items: stretch;
+  }
+}
