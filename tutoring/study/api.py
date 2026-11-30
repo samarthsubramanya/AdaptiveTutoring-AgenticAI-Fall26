@@ -10,6 +10,8 @@ from tutoring.study.collections import CollectionStore
 from tutoring.study.database import StudyConflict, StudyDatabase
 from tutoring.study.models import Archive, Clone, CollectionEdit, CollectionInput, QuizStart, QuizAnswer, Revision
 from tutoring.study.quizzes import QuizStore
+from tutoring.study.planner import PlannerStore
+from tutoring.study.models import PlanStart, PlanRename, PlanCopy, TaskAdd, TaskDone
 
 
 class CollectionImport(CollectionInput):
@@ -34,6 +36,7 @@ def create_router(database: StudyDatabase):
     router = APIRouter(prefix="/study", tags=["Study workspace"])
     collections = CollectionStore(database)
     quizzes = QuizStore(database)
+    planner = PlannerStore(database)
 
     @router.get("/catalog")
     def problem_catalog(q: str = Query(default="", max_length=200),
@@ -105,6 +108,46 @@ def create_router(database: StudyDatabase):
     @router.post("/{learner}/quizzes/{identifier}/abandon")
     def abandon_quiz(learner: str, identifier: str, body: Revision):
         return call(quizzes.finish, learner, identifier, body.revision, abandon=True)
+
+    @router.get("/{learner}/plans")
+    def list_plans(learner: str, limit: int = Query(default=12, ge=1, le=52)):
+        return call(planner.list, learner, limit)
+
+    @router.get("/{learner}/plans/week/{week_start}")
+    def get_week(learner: str, week_start: str):
+        return call(planner.week, learner, week_start)
+
+    @router.post("/{learner}/plans", status_code=201)
+    def create_plan(learner: str, body: PlanStart):
+        return call(planner.create, learner, str(body.week_start), body.title)
+
+    @router.get("/{learner}/plans/{identifier}")
+    def get_plan(learner: str, identifier: str):
+        return call(planner.get, learner, identifier)
+
+    @router.post("/{learner}/plans/{identifier}/title")
+    def rename_plan(learner: str, identifier: str, body: PlanRename):
+        return call(planner.rename, learner, identifier, body.revision, body.title)
+
+    @router.post("/{learner}/plans/{identifier}/tasks", status_code=201)
+    def add_task(learner: str, identifier: str, body: TaskAdd):
+        return call(planner.add, learner, identifier, body.revision, body.model_dump(exclude={"revision"}))
+
+    @router.post("/{learner}/plans/{identifier}/tasks/{task_id}")
+    def edit_task(learner: str, identifier: str, task_id: str, body: TaskAdd):
+        return call(planner.edit_task, learner, identifier, task_id, body.revision, body.model_dump(exclude={"revision"}))
+
+    @router.post("/{learner}/plans/{identifier}/tasks/{task_id}/completion")
+    def complete_task(learner: str, identifier: str, task_id: str, body: TaskDone):
+        return call(planner.complete, learner, identifier, task_id, body.revision, body.completed, body.quiz_id)
+
+    @router.post("/{learner}/plans/{identifier}/tasks/{task_id}/remove")
+    def remove_task(learner: str, identifier: str, task_id: str, body: Revision):
+        return call(planner.remove, learner, identifier, task_id, body.revision)
+
+    @router.post("/{learner}/plans/{identifier}/copy", status_code=201)
+    def copy_plan(learner: str, identifier: str, body: PlanCopy):
+        return call(planner.copy_week, learner, identifier, str(body.week_start))
 
     return router
 

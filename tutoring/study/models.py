@@ -85,3 +85,18 @@ class TaskAdd(TaskInput, Revision):
 class TaskDone(Revision):
     completed: bool = Field(strict=True)
     quiz_id: str | None = Field(default=None, max_length=80)
+
+
+class PlanRename(Revision):
+    title: Title
+
+
+class PlanCopy(StrictModel):
+    week_start: date
+
+    @field_validator("week_start")
+    @classmethod
+    def monday(cls, value):
+        if value.weekday() != 0:
+            raise ValueError("Choose a Monday for the destination week.")
+        return value
