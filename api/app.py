@@ -1142,3 +1142,19 @@ async def get_event_summary(component: str | None = None, request_id: str | None
     """Counts from the retained live trace, optionally filtered by component/request."""
     from observability.summary import summarize_events
     return summarize_events(frontend_sink.get_events(), component=component, request_id=request_id)
+
+
+@app.get("/runtime")
+async def get_runtime_status():
+    """Local process status, not a probe of external model/database services."""
+    from skills.check_vault import check_vault
+    report = check_vault()
+    return {
+        "admission": orchestrator.status(),
+        "request_records": len(request_store),
+        "trace": {"retained_events": len(frontend_sink.get_events()),
+                  "capacity": frontend_sink.max_events},
+        "skills": {"ok": report["ok"], "registered": report["checked"],
+                   "issues": report["issues"]},
+        "external_services_checked": False,
+    }

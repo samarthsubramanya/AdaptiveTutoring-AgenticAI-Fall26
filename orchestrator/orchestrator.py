@@ -85,6 +85,23 @@ class Orchestrator:
             self.max_concurrent_requests
         )
 
+    def status(self) -> dict[str, int]:
+        """Admission snapshot without exposing request queries or provider settings.
+
+        Read from the runtime event loop, like submit(). Waiting includes requests
+        admitted to the process but not yet assigned a Supervisor.
+        """
+        active = len(self.active_requests)
+        submitted = len(self.submitted_request_ids)
+        return {
+            "submitted_requests": submitted,
+            "active_requests": active,
+            "waiting_requests": max(0, submitted - active),
+            "request_capacity": self.max_concurrent_requests,
+            "available_request_slots": max(0, self.max_concurrent_requests - active),
+            "task_capacity_per_request": self.max_concurrent_tasks,
+        }
+
     async def submit(
         self,
         request: Request,
