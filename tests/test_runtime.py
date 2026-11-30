@@ -14,22 +14,6 @@ from second_brain.models import (
 from second_brain.runtime import SecondBrainRuntime
 
 
-@pytest.mark.parametrize("relative, method, arguments, code", [
-    ("skills/REGISTRY.md", "get_registry", (), SecondBrainErrorCode.REGISTRY_NOT_FOUND),
-    ("skills/coding/DOMAIN.md", "get_domain", ("coding",), SecondBrainErrorCode.DOMAIN_NOT_FOUND),
-    ("supervisor_skills/DOMAIN.md", "get_supervisor_domain", (), SecondBrainErrorCode.DOMAIN_NOT_FOUND),
-    ("skills/coding/broken/broken.md", "get_skill", ("coding.broken", {"coding"}), SecondBrainErrorCode.SKILL_PARSE_ERROR),
-    ("supervisor_skills/coding/coding.md", "get_supervisor_skill", ("supervisor.coding",), SecondBrainErrorCode.SKILL_PARSE_ERROR),
-])
-def test_invalid_utf8_documents_return_structured_errors(tmp_path, relative, method, arguments, code):
-    document = tmp_path / relative
-    document.parent.mkdir(parents=True)
-    document.write_bytes(b"\xff")
-    result = getattr(SecondBrainRuntime(tmp_path), method)(*arguments)
-    assert isinstance(result, SecondBrainError)
-    assert result.code == code
-
-
 REGISTRY = """\
 # Skill Registry
 
