@@ -50,3 +50,21 @@ def progress_summary(store: LearnerStore, learner_id: str,
                      for name in sorted(grouped)],
         "scope": "Cumulative verified practice evidence; not a mastery assessment.",
     }
+
+
+def progress_csv(summary: dict) -> str:
+    """Spreadsheet-friendly topic counters with formula-safe text cells."""
+    import csv
+    import io
+
+    output = io.StringIO(newline="")
+    writer = csv.writer(output)
+    writer.writerow(["topic", "label", *COUNTERS, "support", "last_verified"])
+    for row in summary["topics"]:
+        values = [row["topic"], row["label"], *(row[key] for key in COUNTERS),
+                  row["support"], row["last_verified"] or ""]
+        writer.writerow([
+            "'" + value if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@"))
+            else value for value in values
+        ])
+    return output.getvalue()

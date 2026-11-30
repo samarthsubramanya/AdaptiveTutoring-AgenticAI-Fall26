@@ -28,3 +28,12 @@ async def plan_learner_next_step(
         return suggestions(learners.plan(learner_id, skill))
     except ValueError as exc:
         return {"status": "unsupported", "message": str(exc)}
+
+
+async def get_learner_progress(learner_id: str, skill: str | None = None) -> dict:
+    """Read cumulative verified attempts, assistance and accuracy; never certify mastery."""
+    from tutoring.progress import progress_summary
+    try:
+        return progress_summary(learners, learner_id, skill)
+    except ValueError as exc:
+        return {"status": "unsupported", "message": str(exc)}

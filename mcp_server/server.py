@@ -11,7 +11,7 @@ from mcp_server.tools.shell import shell
 from mcp_server.tools.linear_systems import solve_linear_system, check_linear_system_answer
 from mcp_server.tools.probability import run_probability_experiment
 from mcp_server.tools.geometry import verify_geometry_answer
-from mcp_server.tools.learners import get_learner_profile, plan_learner_next_step
+from mcp_server.tools.learners import get_learner_profile, plan_learner_next_step, get_learner_progress
 
 
 mcp = MCPServer("KernelAI Tools")
@@ -26,6 +26,7 @@ mcp.tool()(check_linear_system_answer)
 mcp.tool()(run_probability_experiment)
 mcp.tool()(verify_geometry_answer)
 mcp.tool()(get_learner_profile)
+mcp.tool()(get_learner_progress)
 mcp.tool()(plan_learner_next_step)
 for tool in (start_learning_journey, get_learning_journey, submit_learning_attempt, request_learning_hint, advance_learning_journey):
     mcp.tool()(tool)

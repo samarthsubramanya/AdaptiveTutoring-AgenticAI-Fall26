@@ -177,3 +177,20 @@ def confidence(learner_id: str, body: ConfidenceAfter):
 def topics():
     """Topic catalogue and prerequisite graph."""
     return [{"topic": t, "label": label, "prerequisites": list(PREREQUISITES.get(t, ()))} for t, label in TOPICS.items()]
+
+
+@router.get("/{learner_id}/progress")
+def progress(learner_id: str, skill: Skill | None = Query(default=None)):
+    """Cumulative verified evidence; does not change grades or teaching policy."""
+    from tutoring.progress import progress_summary
+    return _guard(progress_summary, learners, learner_id, skill)
+
+
+@router.get("/{learner_id}/progress.csv")
+def download_progress(learner_id: str, skill: Skill | None = Query(default=None)):
+    from fastapi import Response
+    from tutoring.progress import progress_csv, progress_summary
+    summary = _guard(progress_summary, learners, learner_id, skill)
+    return Response(progress_csv(summary), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="progress-{learner_id}.csv"',
+                             "Cache-Control": "no-store"})
