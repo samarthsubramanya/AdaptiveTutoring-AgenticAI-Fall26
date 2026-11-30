@@ -16,6 +16,7 @@ from tutoring.journey_api import router as journey_router
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from api.skills import router as skills_router
 from api.probability import router as probability_router
 
 from learning.config.loader import load_learning_config
@@ -57,6 +58,7 @@ app.include_router(linear_systems_router)
 app.include_router(learner_router)
 app.include_router(journey_router)
 app.include_router(probability_router)
+app.include_router(skills_router)
 
 # ============================================================
 # API models
