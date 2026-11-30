@@ -33,3 +33,6 @@ learning/data/students/
 
 # Local Python environment may also be an ignored worktree symlink
 /.venv
+
+# Local study collections, quiz answers, and weekly schedules
+learning/data/study/
