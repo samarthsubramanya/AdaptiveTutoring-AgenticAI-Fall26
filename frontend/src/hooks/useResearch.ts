@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
+import { isTerminalStatus, cancelResearch } from "../lib/research.mjs";
 import type { Activity, RequestRecord } from "../lib/types";
 
 function savedRequest() {
@@ -11,11 +12,13 @@ function savedRequest() {
 }
 
 export function useResearch() {
+  const terminalRequest = useRef("");
   const [id, setId] = useState(savedRequest);
   const [request, setRequest] = useState<RequestRecord | null>(null);
   const [activity, setActivity] = useState<Activity | null>(null);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [paused, setPaused] = useState(false);
   const [generation, setGeneration] = useState(0);
 
@@ -32,11 +35,11 @@ export function useResearch() {
           undefined,
           controller.signal,
         );
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || terminalRequest.current === id) return;
         setRequest(state);
         failures = 0;
         setError("");
-        if (["completed", "failed"].includes(state.status)) return;
+        if (isTerminalStatus(state.status)) return;
         const progress = await api<Activity>(
           `/requests/${id}/activity`,
           undefined,
@@ -70,15 +73,13 @@ export function useResearch() {
   }, [id, paused, generation]);
 
   async function start(query: string) {
-    if (
-      submitting ||
-      (id && request && !["completed", "failed"].includes(request.status))
-    )
+    if (submitting || (id && request && !isTerminalStatus(request.status)))
       return;
     setSubmitting(true);
     setError("");
     try {
       const state = await api<RequestRecord>("/requests", { query });
+      terminalRequest.current = "";
       setRequest(state);
       setActivity(null);
       setPaused(false);
@@ -94,6 +95,29 @@ export function useResearch() {
       setSubmitting(false);
     }
   }
+  async function cancel() {
+    if (!id || cancelling || isTerminalStatus(request?.status)) return;
+    setCancelling(true);
+    setError("");
+    try {
+      const result: RequestRecord = await cancelResearch(
+        id,
+        api<RequestRecord>,
+      );
+      terminalRequest.current = id;
+      // Stop in-flight polling before it can replace the terminal snapshot.
+      setPaused(true);
+      setRequest(result);
+    } catch (e) {
+      setError((e as Error).message);
+      // A request can finish during cancellation; fetch its final state.
+      setPaused(false);
+      setGeneration((g) => g + 1);
+    } finally {
+      setCancelling(false);
+    }
+  }
+
   function reset() {
     setId("");
     setRequest(null);
@@ -112,6 +136,8 @@ export function useResearch() {
     activity,
     error,
     submitting,
+    cancelling,
+    cancel,
     paused,
     start,
     reset,

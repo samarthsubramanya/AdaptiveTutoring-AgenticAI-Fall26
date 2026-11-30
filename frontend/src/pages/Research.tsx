@@ -17,7 +17,8 @@ export default function Research({ state }: { state: ResearchState }) {
   const { request, activity, error, submitting, paused } = state;
   const done = request?.status === "completed";
   const failed = request?.status === "failed";
-  const running = !!state.id && !done && !failed;
+  const cancelled = request?.status === "cancelled";
+  const running = !!state.id && !done && !failed && !cancelled;
   return (
     <>
       <div className="title-row">
@@ -130,6 +131,13 @@ export default function Research({ state }: { state: ResearchState }) {
               >
                 {paused ? "Resume checking" : "Pause checking"}
               </button>
+              <button
+                className="text-button"
+                onClick={() => void state.cancel()}
+                disabled={state.cancelling}
+              >
+                {state.cancelling ? "Cancelling…" : "Cancel research"}
+              </button>
             </div>
           )}
           {activity?.tasks?.length ? (
@@ -192,12 +200,17 @@ export default function Research({ state }: { state: ResearchState }) {
               {researchError(request?.error)}
             </div>
           )}
-          {(done || failed) && (
+          {cancelled && (
+            <div className="panel" role="status">
+              Research cancelled. You can start another question.
+            </div>
+          )}
+          {(done || failed || cancelled) && (
             <button className="primary new-research" onClick={state.reset}>
               <Icon name="Plus" size={17} /> Explore another question
             </button>
           )}
-          {paused && (
+          {paused && running && (
             <p className="fine-print">
               Pausing checks does not cancel the server’s research.
             </p>
