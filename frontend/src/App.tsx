@@ -17,8 +17,10 @@ import Journey from "./pages/Journey";
 import Research from "./pages/Research";
 import History from "./pages/History";
 import Planner from "./pages/Planner";
+import StudyWorkspace from "./pages/StudyWorkspace";
 
 const nav: { view: View; label: string; icon: IconName }[] = [
+  { view: "study", label: "Study workspace", icon: "NotebookPen" },
   { view: "overview", label: "Overview", icon: "House" },
   { view: "journey", label: "Learning journey", icon: "Sparkles" },
   { view: "practice", label: "Math studio", icon: "BookOpen" },
@@ -216,7 +218,7 @@ export default function App() {
               {item.view === "practice" && <span className="nav-count">4</span>}
               {item.view === "research" &&
                 research.id &&
-                !["completed", "failed"].includes(
+                !["completed", "failed", "cancelled"].includes(
                   research.request?.status || "",
                 ) && <span className="nav-live" />}
             </a>
@@ -339,6 +341,9 @@ export default function App() {
               Browser storage is unavailable. Your checks remain here until the
               page reloads.
             </div>
+          )}
+          {current.view === "study" && (
+            <StudyWorkspace key={learnerId} learnerId={learnerId} />
           )}
           {current.view === "overview" && (
             <Overview
