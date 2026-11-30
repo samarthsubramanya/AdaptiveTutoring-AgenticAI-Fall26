@@ -61,3 +61,40 @@ export function saveJsonFile(value, filename) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/** Countdown is an estimate from the latest server time, not the grading authority. */
+export function quizSeconds(
+  deadline,
+  serverTime,
+  synchronizedAt,
+  now = Date.now(),
+) {
+  if (!deadline) return null;
+  const end = Date.parse(deadline);
+  const server = Date.parse(serverTime);
+  if (!Number.isFinite(end) || !Number.isFinite(server)) return 0;
+  return Math.max(
+    0,
+    Math.ceil((end - server - Math.max(0, now - synchronizedAt)) / 1000),
+  );
+}
+
+export function clockLabel(seconds) {
+  if (seconds === null) return "Untimed";
+  const safe = Math.max(0, Math.floor(seconds));
+  return (
+    String(Math.floor(safe / 60)).padStart(2, "0") +
+    ":" +
+    String(safe % 60).padStart(2, "0")
+  );
+}
+
+export function unsavedQuizAnswers(items, drafts) {
+  return items
+    .filter(
+      (item) =>
+        Object.hasOwn(drafts, item.id) &&
+        drafts[item.id].trim() !== item.answer.trim(),
+    )
+    .map((item) => item.id);
+}

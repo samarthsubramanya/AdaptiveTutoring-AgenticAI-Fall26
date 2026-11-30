@@ -30,3 +30,23 @@ test('imports accept only bounded versioned collection documents', async () => {
 test('learner IDs are encoded as one URL segment', () => {
   assert.equal(studyPath('a/b', '/collections'), '/study/a%2Fb/collections');
 });
+
+
+const {quizSeconds, clockLabel, unsavedQuizAnswers} = await import('../src/lib/study.mjs');
+
+test('quiz countdown uses server snapshot rather than trusting the client wall clock', () => {
+  const server = '2026-11-29T12:00:00Z';
+  const deadline = '2026-11-29T12:15:00Z';
+  assert.equal(quizSeconds(deadline, server, 1000, 61000), 840);
+  assert.equal(quizSeconds(deadline, server, 1000, 1000 + 9999999), 0);
+  assert.equal(quizSeconds(null, server, 1000, 9000), null);
+  assert.equal(quizSeconds('invalid', server, 1000, 2000), 0);
+  assert.equal(clockLabel(61), '01:01');
+  assert.equal(clockLabel(null), 'Untimed');
+});
+
+test('unsaved quiz drafts distinguish blank unchanged and edited answers', () => {
+  const items=[{id:'a',answer:'6'},{id:'b',answer:''},{id:'c',answer:'5'}];
+  assert.deepEqual(unsavedQuizAnswers(items,{a:' 6 ',b:'3',c:''}),['b','c']);
+  assert.deepEqual(unsavedQuizAnswers(items,{}),[]);
+});
