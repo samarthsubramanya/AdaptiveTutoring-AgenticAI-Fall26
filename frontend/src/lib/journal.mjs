@@ -51,3 +51,35 @@ export function journalSummary(entries) {
     accuracy: correct + incorrect ? correct / (correct + incorrect) : null,
   };
 }
+
+/** RFC-style CSV quoting plus protection against spreadsheet formula execution. */
+export function journalCsv(entries) {
+  const columns = ["date", "topic", "problem", "answer", "status"];
+  const cell = (raw) => {
+    let value = String(raw ?? "");
+    if (/^[\s]*[=+@-]/.test(value) || /^[\t\r]/.test(value))
+      value = "'" + value;
+    return '"' + value.replaceAll('"', '""') + '"';
+  };
+  return (
+    [columns, ...entries.map((entry) => columns.map((key) => entry[key]))]
+      .map((row) => row.map(cell).join(","))
+      .join("\r\n") + "\r\n"
+  );
+}
+
+export function serializeJournal(entries, format) {
+  if (format === "json")
+    return {
+      content: JSON.stringify(entries, null, 2),
+      mime: "application/json;charset=utf-8",
+      filename: "kernel-practice.json",
+    };
+  if (format === "csv")
+    return {
+      content: journalCsv(entries),
+      mime: "text/csv;charset=utf-8",
+      filename: "kernel-practice.csv",
+    };
+  throw new Error("Choose JSON or CSV for export.");
+}

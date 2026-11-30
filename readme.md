@@ -204,6 +204,8 @@ The selected tests use local fixtures or mocked external calls. Other integratio
 
 ## Documentation
 
+- [Skill discovery, progress reports, journal exports, and request controls](docs/discovery-progress-and-controls.md)
+
 - [Interactive tutoring verification](docs/interactive-tutoring-verification.md)
 - [React setup and deployment](frontend/README.md)
 - [Full-session evaluation results](evaluation/results/journeys_20261127/report.md)

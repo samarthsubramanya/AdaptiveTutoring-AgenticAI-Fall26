@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import Icon from "../components/Icon";
 import { api } from "../lib/api";
-import { filterHistory, journalSummary, outcome } from "../lib/journal.mjs";
+import {
+  filterHistory,
+  journalSummary,
+  outcome,
+  serializeJournal,
+} from "../lib/journal.mjs";
 import type { Entry, Profile, Subject } from "../lib/types";
 
 const supportLabel = {
@@ -51,29 +56,42 @@ export default function History({
       .catch((e) => !c.signal.aborted && setProfileError((e as Error).message));
     return () => c.abort();
   }, [learnerId]);
-  async function downloadRecord() {
-    const base = import.meta.env.VITE_API_BASE || "/api";
-    const response = await fetch(`${base}/learners/${learnerId}/student.md`);
-    if (!response.ok)
-      return setProfileError("No verified evidence recorded yet.");
-    const url = URL.createObjectURL(await response.blob());
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `STUDENT-${learnerId}.md`;
-    a.click();
-    URL.revokeObjectURL(url);
+  function saveDownload(blob: Blob, filename: string) {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  function download() {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(history, null, 2)], {
-        type: "application/json",
-      }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "kernel-practice.json";
-    a.click();
-    URL.revokeObjectURL(url);
+  async function downloadRecord(
+    kind: "student.md" | "progress.csv" = "student.md",
+  ) {
+    setProfileError("");
+    try {
+      const base = import.meta.env.VITE_API_BASE || "/api";
+      const response = await fetch(
+        base + "/learners/" + encodeURIComponent(learnerId) + "/" + kind,
+      );
+      if (!response.ok)
+        throw new Error(
+          "Learner record is unavailable. Refresh and try again.",
+        );
+      saveDownload(
+        await response.blob(),
+        kind === "student.md"
+          ? "STUDENT-" + learnerId + ".md"
+          : "progress-" + learnerId + ".csv",
+      );
+    } catch (error) {
+      setProfileError(
+        error instanceof Error ? error.message : "Download failed. Try again.",
+      );
+    }
+  }
+  function download(format: "json" | "csv") {
+    const file = serializeJournal(visible, format);
+    saveDownload(new Blob([file.content], { type: file.mime }), file.filename);
   }
   return (
     <>
@@ -84,9 +102,22 @@ export default function History({
           <p>Your recent checks, saved on this browser.</p>
         </div>
         {history.length > 0 && (
-          <button className="secondary" onClick={download}>
-            <Icon name="Download" size={17} /> Export history
-          </button>
+          <div className="journal-downloads">
+            <button
+              className="secondary"
+              onClick={() => download("json")}
+              disabled={!visible.length}
+            >
+              <Icon name="Download" size={17} /> Export filtered JSON
+            </button>
+            <button
+              className="secondary"
+              onClick={() => download("csv")}
+              disabled={!visible.length}
+            >
+              <Icon name="Download" size={17} /> Export filtered CSV
+            </button>
+          </div>
         )}
       </div>
       <section className="panel learner-record" aria-labelledby="record-title">
@@ -95,9 +126,20 @@ export default function History({
             Learner record <span>{learnerId}</span>
           </h2>
           {profile?.exists && (
-            <button className="text-button" onClick={downloadRecord}>
-              <Icon name="Download" size={15} /> STUDENT.md
-            </button>
+            <div className="journal-downloads">
+              <button
+                className="text-button"
+                onClick={() => void downloadRecord()}
+              >
+                <Icon name="Download" size={15} /> STUDENT.md
+              </button>
+              <button
+                className="text-button"
+                onClick={() => void downloadRecord("progress.csv")}
+              >
+                <Icon name="Download" size={15} /> Progress CSV
+              </button>
+            </div>
           )}
         </div>
         {profileError && <p className="fine-print">{profileError}</p>}

@@ -32,3 +32,33 @@ test('filtering does not mutate source entries or reorder them', () => {
   filterHistory(entries, { query: 'Solve' });
   assert.equal(JSON.stringify(entries), snapshot);
 });
+
+
+const { journalCsv, serializeJournal } = await import('../src/lib/journal.mjs');
+
+test('CSV export quotes delimiters, quotes, line breaks and unicode', () => {
+  const csv = journalCsv([{ ...entries[0], problem: 'Solve "x", then\ncheck π', answer: '2' }]);
+  assert.ok(csv.includes('"Solve ""x"", then\ncheck π"'));
+  assert.ok(csv.endsWith('\r\n'));
+  assert.ok(csv.startsWith('"date","topic","problem","answer","status"'));
+});
+
+test('CSV neutralizes formula-like user answers including leading whitespace', () => {
+  for (const answer of ['=HYPERLINK("bad")', '+SUM(1,2)', '-1+2', '@SUM(1)', '  =1', '\t=1']) {
+    assert.ok(journalCsv([{ ...entries[0], answer }]).includes('"\'' + answer.replaceAll('"', '""') + '"'));
+  }
+});
+
+test('filtered exports contain only selected records and JSON retains original values', () => {
+  const selected = filterHistory(entries, { topic: 'geometry' });
+  const exported = serializeJournal(selected, 'json');
+  assert.deepEqual(JSON.parse(exported.content), [entries[1]]);
+  assert.equal(exported.filename, 'kernel-practice.json');
+  assert.equal(serializeJournal(selected, 'csv').filename, 'kernel-practice.csv');
+  assert.throws(() => serializeJournal(entries, 'html'), /JSON or CSV/);
+});
+
+test('empty exports still have a CSV header or a valid empty JSON array', () => {
+  assert.equal(journalCsv([]).trim().split('\n').length, 1);
+  assert.deepEqual(JSON.parse(serializeJournal([], 'json').content), []);
+});
