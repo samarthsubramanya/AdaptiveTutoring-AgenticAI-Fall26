@@ -1135,3 +1135,10 @@ async def get_dashboard_learning() -> dict[str, Any]:
     """
 
     return build_learning_dashboard()
+
+
+@app.get("/observability/summary")
+async def get_event_summary(component: str | None = None, request_id: str | None = None):
+    """Counts from the retained live trace, optionally filtered by component/request."""
+    from observability.summary import summarize_events
+    return summarize_events(frontend_sink.get_events(), component=component, request_id=request_id)
