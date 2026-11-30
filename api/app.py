@@ -7,14 +7,14 @@ import json
 import statistics
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from tutoring.linear_systems_api import router as linear_systems_router
 from tutoring.learner_api import router as learner_router
 from tutoring.journey_api import router as journey_router
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import FastAPI, HTTPException, Query
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from api.skills import router as skills_router
 from api.probability import router as probability_router
@@ -70,9 +70,16 @@ class SubmitRequestBody(BaseModel):
     HTTP payload for submitting a KernelAI Request.
     """
 
-    query: str = Field(
-        min_length=1,
-    )
+    model_config = ConfigDict(extra="forbid")
+    query: str = Field(min_length=1, max_length=5000, strict=True)
+
+    @field_validator("query")
+    @classmethod
+    def meaningful_query(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Enter a research question.")
+        return value
 
 
 class RequestRecord(BaseModel):
@@ -162,6 +169,25 @@ request_store: dict[
 # IDs currently owned by submitted/waiting/running Requests.
 
 active_request_ids: set[str] = set()
+
+# Keep strong references until completion so cancellation owns the same task.
+request_tasks: dict[str, asyncio.Task] = {}
+
+
+def finish_request(task: asyncio.Task, request_id: str) -> None:
+    if request_tasks.get(request_id) is task:
+        request_tasks.pop(request_id, None)
+    active_request_ids.discard(request_id)
+    record = request_store.get(request_id)
+    if task.cancelled():
+        if record is not None and record.status in {"submitted", "running"}:
+            record.status = "cancelled"
+    else:
+        error = task.exception()
+        if error is not None and record is not None:
+            record.status = "failed"
+            record.error = "Request execution failed."
+
 
 
 # ============================================================
@@ -408,11 +434,9 @@ async def submit_request(
         request_id
     ] = record
 
-    asyncio.create_task(
-        execute_request(
-            request
-        )
-    )
+    task = asyncio.create_task(execute_request(request))
+    request_tasks[request_id] = task
+    task.add_done_callback(lambda done: finish_request(done, request_id))
 
     return record
 
@@ -1158,3 +1182,44 @@ async def get_runtime_status():
                    "issues": report["issues"]},
         "external_services_checked": False,
     }
+
+
+RequestStatus = Literal["submitted", "running", "completed", "failed", "cancelled"]
+
+
+@app.get("/requests")
+async def list_request_records(status: RequestStatus | None = None,
+                               q: str = Query(default="", max_length=200),
+                               offset: int = Query(default=0, ge=0),
+                               limit: int = Query(default=25, ge=1, le=100)):
+    """Newest-first request discovery without loading results or event payloads."""
+    rows = [record for record in reversed(list(request_store.values()))
+            if (status is None or record.status == status)
+            and (not q.strip() or q.casefold().strip() in record.query.casefold()
+                 or q.casefold().strip() in record.request_id.casefold())]
+    return {"items": [{"request_id": row.request_id, "query": row.query,
+                       "status": row.status} for row in rows[offset:offset + limit]],
+            "total": len(rows), "offset": offset, "limit": limit}
+
+
+@app.post("/requests/{request_id}/cancel", response_model=RequestRecord)
+async def cancel_request(request_id: str):
+    """Cancel queued/running work; completed results remain immutable."""
+    record = require_request(request_id)
+    if record.status == "cancelled":
+        return record
+    if record.status in {"completed", "failed"}:
+        raise HTTPException(409, "This request has already finished.")
+    task = request_tasks.get(request_id)
+    if task is None or task.done():
+        raise HTTPException(409, "This request is no longer cancellable.")
+    task.cancel()
+    try:
+        await task
+    except asyncio.CancelledError:
+        pass
+    # Covers cancellation before execute_request has entered its try/finally.
+    if task.cancelled():
+        record.status = "cancelled"
+        active_request_ids.discard(request_id)
+    return record
