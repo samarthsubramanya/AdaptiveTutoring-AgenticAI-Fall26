@@ -1,3 +1,12 @@
+---
+id: math.probability
+name: probability
+domain: math
+description: Explore coin, dice, and population sampling through reproducible simulations,
+  theoretical distributions, and sampling-variation comparisons.
+related: []
+---
+
 # Probability Experiments
 
 Use `run_probability_experiment` to explore probability through simulation

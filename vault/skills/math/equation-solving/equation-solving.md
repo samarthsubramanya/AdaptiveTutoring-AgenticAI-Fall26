@@ -1,8 +1,10 @@
 ---
 name: equation-solving
 id: math.equation-solving
-domain: mathematics
+domain: math
 tags: [math, symbolic, skill]
+description: "Mathematics: solve confirmed polynomial equations using deterministic verification."
+related: []
 ---
 
 # Solve confirmed polynomial equations

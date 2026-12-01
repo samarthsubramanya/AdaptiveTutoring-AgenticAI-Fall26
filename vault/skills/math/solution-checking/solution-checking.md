@@ -1,8 +1,10 @@
 ---
 name: solution-checking
 id: math.solution-checking
-domain: mathematics
+domain: math
 tags: [math, symbolic, skill]
+description: "Mathematics: verify a student solution using deterministic verification."
+related: []
 ---
 
 # Verify a student solution
