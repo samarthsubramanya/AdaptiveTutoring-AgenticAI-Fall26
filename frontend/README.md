@@ -49,10 +49,12 @@ API_BASE_URL=http://127.0.0.1:8000 .venv/bin/python -m streamlit run ui/app.py
 ## Workspace features
 
 - Learning journey: server-controlled attempts, graduated hints, reflection, prerequisite review/return, fresh unaided checks, and persistent learner evidence.
+- Observability: live request discovery, API/trace lifecycle states, Supervisor and task/worker details, timing and call metrics, errors, task/component/search filters, and retained-trace JSON export. Open `/#/observability` from the sidebar. Polling can be paused or refreshed manually and backs off on errors. Direct tutoring evidence remains in Learning journey and STUDENT.md; this dashboard shows agent-runtime requests retained by the current API process.
 - Overview and server-backed practice catalogue; accurate browser-local counts.
 - Guided algebra: original sessions, hints, revision checks, and next problems.
 - Inequalities: edit linear/quadratic problems, check complete intervals, and view
   the verified number line. No solution is drawn before a correct attempt.
+- Continuous practice: **Next problem** generates fresh statistics data or linear/quadratic inequalities on demand, with no fixed question limit. Statistics retains the selected measure and convention; each new problem clears the answer, feedback, confidence, and hint state.
 - Statistics: explicit data, measure and population/sample convention, chart
   preview, and independently checked answers. The first 24 values are plotted.
 - Research: async submission, serialized polling, bounded backoff, pause/resume,

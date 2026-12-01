@@ -1,5 +1,11 @@
 export type Subject = "algebra" | "inequalities" | "statistics" | "geometry";
-export type View = "overview" | "practice" | "research" | "history" | "journey";
+export type View =
+  | "overview"
+  | "practice"
+  | "research"
+  | "history"
+  | "journey"
+  | "observability";
 export type Entry = {
   id: string;
   topic: Subject;

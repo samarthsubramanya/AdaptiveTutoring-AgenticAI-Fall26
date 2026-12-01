@@ -16,6 +16,7 @@ import Practice from "./pages/Practice";
 import Journey from "./pages/Journey";
 import Research from "./pages/Research";
 import History from "./pages/History";
+import Observability from "./pages/Observability";
 
 const nav: { view: View; label: string; icon: IconName }[] = [
   { view: "overview", label: "Overview", icon: "House" },
@@ -23,6 +24,7 @@ const nav: { view: View; label: string; icon: IconName }[] = [
   { view: "practice", label: "Math studio", icon: "BookOpen" },
   { view: "research", label: "Research desk", icon: "Compass" },
   { view: "history", label: "Practice journal", icon: "History" },
+  { view: "observability", label: "Observability", icon: "ChartColumn" },
 ];
 const fallback: Skill[] = [
   {
@@ -358,6 +360,7 @@ export default function App() {
             <Journey key={learnerId} learnerId={learnerId} />
           )}
           {current.view === "research" && <Research state={research} />}
+          {current.view === "observability" && <Observability />}
           {current.view === "history" && (
             <History
               history={history}

@@ -31,11 +31,11 @@ The tutor moves from difficulty to a simpler prerequisite, then returns the lear
 | Area | What it provides |
 |---|---|
 | **Learning journey** | Adaptive practice across algebra, inequalities, statistics, geometry, and linear systems. |
-| **Math studio** | Individual answer checks, guided algebra, custom symbolic problems, and subject-specific practice. |
+| **Math studio** | Individual answer checks, guided algebra, custom symbolic problems, and on-demand statistics and inequality problems with no fixed practice count. |
 | **Research desk** | Web research through the Supervisor, task workers, and MCP tools, with task activity and reconnectable request tracking. |
 | **Practice journal** | Browser-local check history, export, and a view of the server-backed learner record. |
 | **Probability Lab** | Coin and dice experiments, theoretical distributions, simulation results, and convergence charts in Streamlit. |
-| **Observability** | Request, task, worker, and tool events, execution traces, and runtime status. |
+| **Observability** | React dashboard with live request selection, Supervisor/task/worker details, call and timing metrics, error inspection, searchable event payloads, and JSON trace export. |
 | **Offline learning** | Trace evaluation, policy inspection, and candidate generation with explicit manual release. |
 
 <details>

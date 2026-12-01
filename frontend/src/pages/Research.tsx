@@ -30,6 +30,13 @@ export default function Research({ state }: { state: ResearchState }) {
           <Icon name="Compass" size={16} /> Agent research
         </span>
       </div>
+      {state.id && (
+        <p>
+          <a className="text-button" href="#/observability">
+            Open Observability <Icon name="ArrowUpRight" size={16} />
+          </a>
+        </p>
+      )}
       {!request && !state.id && (
         <>
           <section className="research-hero">

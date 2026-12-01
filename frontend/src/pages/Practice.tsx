@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
+import {
+  nextStatistics,
+  nextInequality,
+  type InequalityKind,
+} from "../lib/practice";
 import { numericPreview } from "../lib/content.mjs";
 import type {
   Entry,
@@ -57,6 +62,8 @@ export default function Practice({
   record: (entry: Entry) => void;
   learnerId: string;
 }) {
+  const [inequalityKind, setInequalityKind] = useState<InequalityKind>("mixed");
+  const [generated, setGenerated] = useState(0);
   const [expression, setExpression] = useState("2*x + 3");
   const [relation, setRelation] = useState("<=");
   const [rhs, setRhs] = useState("11");
@@ -124,13 +131,30 @@ export default function Practice({
     setError("");
     setConfidence(null);
     setAfter(null);
+    setChecks(0);
     if (!keepMode) {
       setMode("practice");
       setApplied(false);
     }
   }
+  function newProblem() {
+    if (busy) return;
+    resetFeedback();
+    if (subject === "statistics") setValues(nextStatistics(values));
+    if (subject === "inequalities") {
+      const next = nextInequality(
+        { expression, relation, rhs },
+        inequalityKind,
+      );
+      setExpression(next.expression);
+      setRelation(next.relation);
+      setRhs(next.rhs);
+    }
+    setGenerated((count) => count + 1);
+  }
   function changeSubject(next: Subject) {
     resetFeedback();
+    setGenerated(0);
     setSubject(next);
   }
   const geometryProblem = bank.find((p) => p.id === geometryId) || bank[0];
@@ -394,6 +418,39 @@ export default function Practice({
                     ? "Choose a problem, sketch it, and give an exact answer."
                     : "Solve the original equation. A small hint is always nearby."}
             </p>
+            {(subject === "statistics" || subject === "inequalities") && (
+              <div className="practice-generator">
+                {subject === "inequalities" && (
+                  <label>
+                    New problem type
+                    <select
+                      value={inequalityKind}
+                      disabled={busy}
+                      onChange={(event) =>
+                        setInequalityKind(event.target.value as InequalityKind)
+                      }
+                    >
+                      <option value="mixed">Mix linear & quadratic</option>
+                      <option value="linear">Linear</option>
+                      <option value="quadratic">Quadratic</option>
+                    </select>
+                  </label>
+                )}
+                <button
+                  className="primary"
+                  onClick={newProblem}
+                  disabled={busy}
+                >
+                  Next problem <Icon name="ArrowRight" size={16} />
+                </button>
+                <p className="fine-print" role="status" aria-live="polite">
+                  {generated ? `New practice problem ${generated} ready. ` : ""}
+                  {subject === "statistics"
+                    ? "Fresh data each time. Your selected measure and convention stay the same."
+                    : "Fresh numbers each time. Choose a type and keep practicing."}
+                </p>
+              </div>
+            )}
             {mode !== "practice" && (
               <span className={`mode-chip mode-${mode}`}>
                 {mode === "unassisted_check"
@@ -742,6 +799,16 @@ export default function Practice({
                     disabled={busy || session.finished}
                   >
                     Next equation <Icon name="ArrowRight" size={16} />
+                  </button>
+                )}
+                {(subject === "statistics" || subject === "inequalities") && (
+                  <button
+                    className="text-button"
+                    onClick={newProblem}
+                    disabled={busy}
+                  >
+                    {correct ? "Keep practicing" : "Try another problem"}{" "}
+                    <Icon name="ArrowRight" size={16} />
                   </button>
                 )}
                 <span className="quiet">No timer. Take your time.</span>
