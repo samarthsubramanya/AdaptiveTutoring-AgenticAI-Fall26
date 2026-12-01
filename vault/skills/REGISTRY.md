@@ -20,11 +20,9 @@ Retrieving current or external information and turning it into an answer scoped 
 
 Answering questions from structured data held in a connected relational database.
 
-### [[skills/math/DOMAIN|mathematics]]
+### [[skills/memory-management/DOMAIN|memory-management]]
 
-Runtime domain ID: `math`.
-
-Verified mathematics practice, symbolic checking, inequalities, statistics, geometry, linear systems, probability experiments, and server-controlled interactive tutoring. Pair with teaching when the objective is learning.
+Maintaining persistent and session memory when the runtime has explicitly authorized that work.
 
 ## Routing Principle
 

@@ -23,22 +23,3 @@ ratelimit.json
 audit.jsonl
 .env*
 !.env.example
-
-# React learning studio build output
-frontend/dist/
-frontend/*.tsbuildinfo
-
-# Learner memory (STUDENT.md per learner): personal data, never commit
-learning/data/students/
-
-# Local Python environment may also be an ignored worktree symlink
-/.venv
-
-# Local study collections, quiz answers, and weekly schedules
-learning/data/study/
-/trace_50.txt
-/tests/parallel_50_trace.jsonl
-/tests/orchestrator_observability_trace.jsonl
-/tests/single_request_parallel_tasks_trace.jsonl
-/tests/orchestrator_concurrent_results.json
-/tests/coding_skill_trace.jsonl

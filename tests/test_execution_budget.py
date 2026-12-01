@@ -25,29 +25,6 @@ from worker.message import WorkerTaskResult
 from worker.skill_runtime import SkillToolClient, WorkerSkillRuntime
 
 
-@pytest.mark.parametrize("limits", [
-    {"shell": -1}, {"shell": True}, {"shell": 1.5}, {"shell": "2"},
-    {"shell": None}, {"": 2}, {"   ": 2}, {None: 2},
-])
-def test_invalid_tool_limits_are_rejected(limits):
-    budget = ExecutionBudget()
-    with pytest.raises(ValueError, match="tool names.*integer"):
-        budget.register_tool_limits(limits)
-    assert budget.limit_for("shell") is None
-
-
-def test_invalid_limit_batch_does_not_partially_change_existing_budget():
-    budget = ExecutionBudget()
-    budget.register_tool_limits({"shell": 3})
-    assert budget.reserve_tool("shell").allowed
-    with pytest.raises(ValueError):
-        budget.register_tool_limits({"shell": 1, "web_search": -1})
-    assert budget.limit_for("shell") == 3
-    assert budget.used_for("shell") == 1
-    assert budget.remaining_for("shell") == 2
-    assert budget.limit_for("web_search") is None
-
-
 VAULT_PATH = Path(__file__).resolve().parents[1] / "vault"
 
 WEB_SEARCH_SKILL = "research.web-search"

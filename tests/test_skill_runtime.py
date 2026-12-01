@@ -600,3 +600,99 @@ async def test_skill_tools_do_not_load_skills_eagerly() -> None:
 
     assert state.loaded_skills == []
     assert execution.calls == []
+
+
+# --------------------------------------------------------------------
+# Memory-management methodology
+# --------------------------------------------------------------------
+
+MEMORY_SKILL = "memory-management.update-student"
+
+WORKER_DOMAINS = (
+    "coding",
+    "research",
+    "data",
+    "teaching",
+    "memory-management",
+)
+
+
+def test_memory_management_domain_and_skill_resolve() -> None:
+    runtime = SecondBrainRuntime(VAULT_PATH)
+
+    registry = runtime.get_registry()
+
+    assert isinstance(registry, str)
+    assert "memory-management" in registry
+
+    domain = runtime.get_domain("memory-management")
+
+    assert isinstance(domain, str)
+    assert "# Memory Management" in domain
+    assert MEMORY_SKILL in domain
+
+    loaded = runtime.get_skill(
+        MEMORY_SKILL,
+        {"memory-management"},
+    )
+
+    assert not isinstance(loaded, SecondBrainError)
+    assert loaded.metadata.skill_id == MEMORY_SKILL
+    assert loaded.metadata.domain == "memory-management"
+    assert loaded.metadata.name == "update-student"
+    assert loaded.metadata.description.strip()
+    assert loaded.metadata.tool_limits == {}
+    assert loaded.projection.content.strip()
+
+
+def test_memory_management_skill_requires_its_own_domain() -> None:
+    runtime = SecondBrainRuntime(VAULT_PATH)
+
+    for domains in (
+        {"teaching"},
+        {"coding", "research", "data", "teaching"},
+    ):
+        result = runtime.get_skill(MEMORY_SKILL, domains)
+
+        assert isinstance(result, SecondBrainError)
+        assert (
+            result.code
+            is SecondBrainErrorCode.UNAUTHORIZED_SKILL
+        )
+
+
+def test_loading_memory_management_skill_grants_no_authority() -> None:
+    state = make_state(domains=("memory-management",))
+
+    runtime = make_runtime(
+        SecondBrainRuntime(VAULT_PATH),
+        state,
+    )
+
+    result = runtime.load_skill(MEMORY_SKILL)
+
+    assert result["ok"] is True
+    assert state.loaded_skills == [MEMORY_SKILL]
+
+    # Loading methodology changes no authority: no domains added, no
+    # tools appear in the projection, and no trusted grant exists for
+    # the domain.
+    assert state.authorized_domains == {"memory-management"}
+    assert not hasattr(state, "allowed_tools")
+    assert "tools" not in result["skill"]
+    assert (
+        TrustedDomainGrants().tools_for_domain(
+            "memory-management"
+        )
+        == frozenset()
+    )
+
+
+@pytest.mark.parametrize("domain", WORKER_DOMAINS)
+def test_worker_domains_continue_resolving(domain: str) -> None:
+    runtime = SecondBrainRuntime(VAULT_PATH)
+
+    document = runtime.get_domain(domain)
+
+    assert isinstance(document, str)
+    assert document.startswith("# ")
