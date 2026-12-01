@@ -8,6 +8,7 @@ from typing import Any
 from observability.tracer import RuntimeTracer
 from supervisor.supervisor import Supervisor
 from tasks.request import Request
+from tool_grants.studio import STUDIO_TOOL_GRANTS
 
 
 class Orchestrator:
@@ -181,6 +182,7 @@ class Orchestrator:
             verbose=self.verbose,
             local=self.local,
             trace=self.trace,
+            tool_authority=STUDIO_TOOL_GRANTS,
         )
 
         # The Request is now active.
