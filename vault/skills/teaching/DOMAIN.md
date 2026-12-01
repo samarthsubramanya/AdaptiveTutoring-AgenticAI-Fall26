@@ -142,8 +142,3 @@ Presents patterns from prior sessions — attempt rates, hint depths, calibratio
 Prefer the smallest sufficient set of primary skills necessary to begin the Task.
 
 One teaching methodology is normally enough, and the natural sequences above already compose at runtime — the learner's outcome in one methodology is what justifies the next. Assign more than one only when the Task explicitly requires several from the start, such as a structured multi-stage session that both gates on recall and later checks unassisted performance. Do not pre-assign secondary methodologies merely because they might become useful later. Workers can discover related methodologies during execution.
-
-
-### teaching.study-workspace
-
-Read saved practice collections, self-check state and weekly study plans without changing grades.
