@@ -1,8 +1,10 @@
 ---
 name: expression-expansion
 id: math.expression-expansion
-domain: mathematics
+domain: math
 tags: [math, symbolic, skill]
+description: "Mathematics: check an expanded expression using deterministic verification."
+related: []
 ---
 
 # Check an expanded expression

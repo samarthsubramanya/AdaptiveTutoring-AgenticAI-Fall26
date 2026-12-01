@@ -1,8 +1,10 @@
 ---
 name: polynomial-derivatives
 id: math.polynomial-derivatives
-domain: mathematics
+domain: math
 tags: [math, symbolic, skill]
+description: "Mathematics: check a polynomial derivative using deterministic verification."
+related: []
 ---
 
 # Check a polynomial derivative

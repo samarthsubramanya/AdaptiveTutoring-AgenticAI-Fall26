@@ -1,8 +1,10 @@
 ---
 name: factoring
 id: math.factoring
-domain: mathematics
+domain: math
 tags: [math, symbolic, skill]
+description: "Mathematics: check factored form using deterministic verification."
+related: []
 ---
 
 # Check factored form

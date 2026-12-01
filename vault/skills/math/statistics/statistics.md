@@ -1,8 +1,10 @@
 ---
 name: statistics
 id: math.statistics
-domain: mathematics
+domain: math
 tags: [math, tutoring, skill]
+description: "Check descriptive statistics on explicit data, with population/sample conventions."
+related: []
 ---
 
 # Descriptive statistics practice and verification

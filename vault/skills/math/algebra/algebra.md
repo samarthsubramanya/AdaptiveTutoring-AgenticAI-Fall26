@@ -1,8 +1,10 @@
 ---
 name: algebra
 id: math.algebra
-domain: mathematics
+domain: math
 tags: [math, tutoring, skill]
+description: "Check student answers to eight predefined introductory algebra equations, or verify custom polynomial algebra and derivatives with SymPy."
+related: []
 ---
 
 # Algebra answer checking

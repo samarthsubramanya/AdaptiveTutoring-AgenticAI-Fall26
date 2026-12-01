@@ -1,8 +1,10 @@
 ---
 name: geometry
 id: math.geometry
-domain: mathematics
+domain: math
 tags: [math, tutoring, skill]
+description: "Check area, perimeter, Pythagoras, triangle-angle, distance, midpoint and slope answers exactly with SymPy."
+related: []
 ---
 
 # Geometry practice and verification

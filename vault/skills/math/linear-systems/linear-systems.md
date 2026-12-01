@@ -1,8 +1,10 @@
 ---
 name: linear-systems
 id: math.linear-systems
-domain: mathematics
+domain: math
 tags: [math, tutoring, skill]
+description: "Solve two linear equations in x and y with exact worked steps, or check a student's answer by substitution into both equations."
+related: []
 ---
 
 # Linear Systems Math Tutor

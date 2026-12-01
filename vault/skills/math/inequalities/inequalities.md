@@ -1,8 +1,10 @@
 ---
 name: inequalities
 id: math.inequalities
-domain: mathematics
+domain: math
 tags: [math, tutoring, skill]
+description: "Verify full real solution sets for linear and quadratic inequalities, including endpoints."
+related: []
 ---
 
 # Inequalities practice and verification

@@ -1,8 +1,10 @@
 ---
 name: interactive-tutor
 id: math.interactive-tutor
-domain: mathematics
+domain: math
 tags: [math, teaching, adaptive, skill]
+description: "Run server-controlled interactive tutoring: attempts, graduated hints, prerequisite review, fresh unaided checks and persistent learner evidence."
+related: []
 ---
 
 # Run an interactive mathematics journey

@@ -22,6 +22,8 @@ Answering questions from structured data held in a connected relational database
 
 ### [[skills/math/DOMAIN|mathematics]]
 
+Runtime domain ID: `math`.
+
 Verified mathematics practice, symbolic checking, inequalities, statistics, geometry, linear systems, probability experiments, and server-controlled interactive tutoring. Pair with teaching when the objective is learning.
 
 ## Routing Principle
