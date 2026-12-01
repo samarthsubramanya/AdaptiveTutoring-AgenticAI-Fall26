@@ -36,3 +36,9 @@ learning/data/students/
 
 # Local study collections, quiz answers, and weekly schedules
 learning/data/study/
+/trace_50.txt
+/tests/parallel_50_trace.jsonl
+/tests/orchestrator_observability_trace.jsonl
+/tests/single_request_parallel_tasks_trace.jsonl
+/tests/orchestrator_concurrent_results.json
+/tests/coding_skill_trace.jsonl
