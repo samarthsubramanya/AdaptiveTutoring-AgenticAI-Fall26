@@ -10,7 +10,7 @@ Software-development methodology: diagnosing failures, driving implementation wi
 
 ### [[skills/teaching/DOMAIN|teaching]]
 
-Student-facing learning methodology: how a learning interaction is run so that the learner does the cognitive work — retrieving, explaining, being helped gradually, diagnosing errors, calibrating confidence, applying knowledge elsewhere, and performing unaided.
+Student-facing learning methodology: how a learning interaction is run so that the learner does the cognitive work — retrieving, explaining, being helped gradually, diagnosing errors, calibrating confidence, applying knowledge elsewhere, and performing unaided. Mathematics subject methodologies are also available here for algebra, inequalities, statistics, geometry, linear systems, probability, symbolic operations, and solution checking, including direct worked-solution requests. See [[skills/teaching/MATHEMATICS|Mathematics hub]]. The canonical skill IDs use `teaching.<skill-name>`; there is no separate math-domain tool grant.
 
 ### [[skills/research/DOMAIN|research]]
 

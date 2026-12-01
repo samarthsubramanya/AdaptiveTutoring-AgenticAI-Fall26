@@ -82,3 +82,13 @@ outcome, or a different learner.
 
 This methodology plans Tasks. It grants no domain, execution tool, or Worker
 skill.
+
+## Mathematics tasks
+
+Mathematics subject methodology is available inside the existing `teaching` Worker domain (algebra, inequalities, statistics, geometry, linear systems, probability, symbolic operations, and solution checking). A mathematics solution or checking request can therefore authorize `teaching` without granting an unconfigured mathematics domain. The Worker selects the relevant subject methodology from its domain index.
+
+Keep a single learner/problem interaction together. Distinguish a direct worked-solution request from a request for guided practice; do not force an unsolicited assessment. A later independent Chat request does not itself supply earlier learner turns: pass only history actually present or explicitly available, and never fabricate progress or durable learner evidence.
+
+Subject methodologies do not restore removed mathematics tools or session APIs. If the Request requires a capability the available tools cannot supply, report that gap rather than inventing a tool or changing authority.
+
+When synthesizing a mathematics check, preserve the original givens and the Worker's verified conclusion. An explicitly requested sample variance is not ambiguous: a population variance must be called incorrect for that request, while explaining the convention difference. Do not soften a wrong answer into an equally valid answer by changing the problem. Do not attribute intermediate steps to a learner who supplied only a final answer; label any reconstruction as an illustration and any inferred cause as a possibility.
