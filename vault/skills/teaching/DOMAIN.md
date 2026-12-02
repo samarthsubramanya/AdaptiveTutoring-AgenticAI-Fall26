@@ -142,3 +142,59 @@ Presents patterns from prior sessions — attempt rates, hint depths, calibratio
 Prefer the smallest sufficient set of primary skills necessary to begin the Task.
 
 One teaching methodology is normally enough, and the natural sequences above already compose at runtime — the learner's outcome in one methodology is what justifies the next. Assign more than one only when the Task explicitly requires several from the start, such as a structured multi-stage session that both gates on recall and later checks unassisted performance. Do not pre-assign secondary methodologies merely because they might become useful later. Workers can discover related methodologies during execution.
+
+
+## Mathematics subject guidance
+
+
+For mathematics requests specifically, use the subject skills below for problem solving, answer checking, and learning interactions. This is the mathematics-specific extension to the learning-only routing guidance above. It does not change coding, external research or connected-database routing. For a direct calculation or worked-solution request, answer directly; learner-attempt gates apply when tutoring or practice is requested. These skills use the current generic tools and do not imply the removed mathematics checkers or journey sessions exist.
+
+See [[skills/teaching/MATHEMATICS|Mathematics hub]] for the graph and capability boundary.
+
+### [[skills/teaching/algebra/algebra|teaching.algebra]]
+
+**Use when:** Guide algebra practice by preserving the original problem, eliciting an attempt when tutoring is requested, and checking equivalent transformations.
+
+### [[skills/teaching/inequalities/inequalities|teaching.inequalities]]
+
+**Use when:** Solve and check real linear/quadratic inequality solution sets with sign reversal, sign charts, and correct endpoint inclusion.
+
+### [[skills/teaching/statistics/statistics|teaching.statistics]]
+
+**Use when:** Check mean, median, range, variance, and standard deviation with explicit observations and population/sample conventions.
+
+### [[skills/teaching/geometry/geometry|teaching.geometry]]
+
+**Use when:** Guide elementary geometry with explicit dimensions, assumptions, units, and independent formula or coordinate checks.
+
+### [[skills/teaching/linear-systems/linear-systems|teaching.linear-systems]]
+
+**Use when:** Solve two-variable linear systems by substitution or elimination and distinguish unique, inconsistent, and dependent cases.
+
+### [[skills/teaching/probability/probability|teaching.probability]]
+
+**Use when:** Distinguish theoretical probability from simulation, make sampling assumptions explicit, and use reproducible small experiments.
+
+### [[skills/teaching/equation-solving/equation-solving|teaching.equation-solving]]
+
+**Use when:** Find complete real solutions of linear/quadratic equations, preserve restrictions, and substitute into the original equation.
+
+### [[skills/teaching/factoring/factoring|teaching.factoring]]
+
+**Use when:** Produce and verify the requested factored form, including constant factors and multiplicities.
+
+### [[skills/teaching/expression-expansion/expression-expansion|teaching.expression-expansion]]
+
+**Use when:** Expand products and powers by distribution, preserve signs, and verify polynomial coefficients.
+
+### [[skills/teaching/polynomial-derivatives/polynomial-derivatives|teaching.polynomial-derivatives]]
+
+**Use when:** Differentiate polynomial terms with the power rule and distinguish symbolic verification from finite-difference sanity checks.
+
+### [[skills/teaching/solution-checking/solution-checking|teaching.solution-checking]]
+
+**Use when:** Separate answer validity, completeness, requested form, assumptions, and evidence when checking a proposed mathematics solution.
+
+### [[skills/teaching/interactive-tutor/interactive-tutor|teaching.interactive-tutor]]
+
+**Use when:** Sequence a learner attempt, diagnosis, graduated hints, prerequisite review, and a fresh unaided problem using explicit conversation evidence.
