@@ -12,6 +12,8 @@ Software-development methodology: diagnosing failures, driving implementation wi
 
 Student-facing learning methodology: how a learning interaction is run so that the learner does the cognitive work — retrieving, explaining, being helped gradually, diagnosing errors, calibrating confidence, applying knowledge elsewhere, and performing unaided.
 
+Mathematics problem solving, answer checking and practice also use the existing teaching domain. Its subject notes cover algebra, inequalities, statistics, geometry, linear systems and probability. See [[skills/teaching/MATHEMATICS|Mathematics hub]]. This does not add a new domain or any tool grant.
+
 ### [[skills/research/DOMAIN|research]]
 
 Retrieving current or external information and turning it into an answer scoped to the Task.
