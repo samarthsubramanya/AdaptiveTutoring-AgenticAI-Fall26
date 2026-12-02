@@ -24,13 +24,17 @@ related:
 4. A numerical finite-difference comparison is only an approximate sanity check; it is not a proof of the symbolic derivative.
 5. For a learner mistake, ask which term produced the coefficient/exponent in question. Use one parallel term before showing the whole derivative if guided practice was requested.
 
-The derivative of `x^3-2*x+7` is `3*x^2-2`. The derivative of `5` is `0`. This skill does not imply the old symbolic checker or a general calculus/proof grader is installed; non-polynomial differentiation requires a different justified method.
+The derivative of `x^3-2*x+7` is `3*x^2-2`. The derivative of `5` is `0`. The bounded symbolic verifier checks polynomial derivatives; a general calculus/proof grader is not provided. Non-polynomial differentiation requires a different justified method.
+
+## SymPy verification
+
+Call `verify_symbolic_answer` with operation `differentiate`, the original rational polynomial and proposed first derivative. This checker supports polynomials of degree up to eight; it does not verify general calculus, limits or non-polynomial derivatives.
 
 ## Execution and evidence
 
 Only attribute work the learner actually supplied to the learner. If only a final answer was supplied, label any intermediate steps you show as your own reconstruction, not "your work" or "the step you wrote". State a proposed error mechanism as a hypothesis unless their working demonstrates it.
 
-Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. The old subject-specific MCP checkers, predefined problem-bank API, and server-controlled journey API are not present in this revamp. No skill note alone restores them.
+Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. Bounded SymPy verification tools are available to authorized teaching Tasks. For a supported answer check, use the matching `verify_*_answer` tool rather than generating shell code. Preserve the confirmed problem, actual answer, convention and requested precision. Report its actual status: `correct`, `incorrect`, or `needs_form` are mathematical verdicts; `invalid_problem`, `invalid_input`, `unsupported`, `incomplete`, `unavailable`, `timeout`, and `inconclusive` remain ungraded. Tool evidence checks only the supplied mathematical specification, not the interpretation of a word problem, all reasoning steps, units, mastery or learning gains. Predefined problem-bank and server-controlled journey APIs remain absent.
 
 Pair one subject skill with a teaching method only when the learner's request needs it. Related links are discovery hints, not a requirement to load every note. Do not claim improved learning outcomes without a separate evaluation.
 

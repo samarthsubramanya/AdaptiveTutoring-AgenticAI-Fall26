@@ -10,7 +10,7 @@ Built for **CSE 598, Group 5**, in response to the stakeholder project *Multi-Ag
 
 ![KernelAI React Observability dashboard showing a completed request and runtime metrics](frontend/screenshots/observability.jpg)
 
-> **Scope at this revision:** the revamp implements the generic agent runtime, mathematics teaching methodologies, observability, and offline execution evaluation. The earlier dedicated SymPy grader and server-controlled tutoring pages are absent. Historical Milestone 2 scores are preserved below with their original conditions; they are not results for this revamp or evidence of student learning gains.
+> **Scope at this revision:** the revamp implements the generic agent runtime, mathematics teaching methodologies, observability, and offline execution evaluation. Six bounded SymPy verification tools now check supported mathematical answers through the existing teaching-domain tool layer. Server-controlled tutoring pages remain absent. Historical Milestone 2 scores are preserved below with their original conditions; they are not results for this revamp or evidence of student learning gains.
 
 ## Project and stakeholder needs
 
@@ -34,8 +34,8 @@ The report records that earlier baseline findings were discussed with the stakeh
 | Reusable agentic execution | Orchestrator, Supervisor, TaskExecutor, Workers, MCP tools | Implemented |
 | Observable decisions and failures | React and Streamlit dashboards; retained events and JSONL traces | Implemented |
 | Mathematics subject and teaching guidance | Twelve canonical mathematics skills within the existing teaching domain | Implemented as model-facing methodology |
-| Algebra, linear systems, geometry, probability | Subject guidance and generic-tool reasoning | Dedicated practice pages and deterministic subject APIs from earlier branches are absent |
-| Reliable independent answer grading | Generic shell calculations can check supported numeric work | No dedicated SymPy-backed grading service in this revamp |
+| Algebra, inequalities, statistics, linear systems, geometry, probability | Subject guidance plus six bounded SymPy tools | Supported answer verification implemented; dedicated practice pages remain absent |
+| Reliable independent answer grading | Exact mathematical checks with explicit scope, completeness, conventions and ungraded failure states | Implemented for the supported specifications; see [contracts and limits](docs/sympy-verification.md) |
 | Hints, prerequisite support, independent checks | Teaching methodologies can guide these interactions | No server-enforced adaptive tutoring state machine |
 | Persistent student evidence | Local memory-vault initialization and memory methodologies | No integrated validated mastery model or automatic cross-session STUDENT.md adaptation |
 | Two-baseline, two-dataset comparison | Archived Milestone 2 web and mathematics pilot | Historical evidence; a matched final comparison on the revamp remains necessary |
@@ -78,7 +78,7 @@ flowchart TD
     VAULT["Vault: registry, domains, and lazy skill loading"] --> SUP
     VAULT --> WORKER
     GRANTS["Trusted domain-to-tool grants"] --> TASK
-    WORKER --> MCP["MCP: shell, web_search, optional SQL"]
+    WORKER --> MCP["MCP: web, shell, optional SQL, SymPy verifiers"]
     MCP --> WORKER
     WORKER --> OUTCOME["Structured TaskOutcome / escalation"]
     OUTCOME --> SUP
@@ -109,7 +109,7 @@ Open `vault/` using **Obsidian → Open folder as vault**. Follow [Registry](vau
 
 The twelve mathematics methodologies cover algebra, inequalities, statistics, geometry, linear systems, probability, equation solving, factoring, expansion, polynomial derivatives, solution checking, and interactive tutoring guidance. IDs use `teaching.<name>` so the existing teaching-domain authorization applies. For example, `teaching.statistics` establishes the population/sample convention before checking variance.
 
-These notes influence reasoning and teaching behavior when loaded. They do not create subject-specific tools, enforce hint gates, provide a persistent tutoring session, or prove learning gains. Generic shell calculations can provide additional numeric evidence; a dedicated SymPy checker is not currently registered. The earlier `math.*` tools and tutoring routes must not be assumed available.
+These notes influence reasoning and teaching behavior when loaded. Supported answer checks now use six explicit `verify_*_answer` MCP tools granted to the teaching domain. They check complete equation/inequality solution sets, polynomial equivalence and form, descriptive statistics, 2×2 linear systems, elementary geometry, and count-based probability. Inputs are validated before isolated SymPy execution; unsupported or inconclusive cases remain ungraded. This does not add persistent tutoring sessions, hint gates or measured learning gains. See [tool contracts, examples and verification](docs/sympy-verification.md).
 
 ## Quick start
 
@@ -336,7 +336,7 @@ These are the stakeholder-agreed targets from [Milestone 2, page 2](docs/assessm
 
 | Criterion | Agreed target | Evidence status for the revamp |
 |---|---|---|
-| Grading accuracy | At least 98% | Historical M checker: 24/24 only. No dedicated current grader or matched final grading result. |
+| Grading accuracy | At least 98% | Historical M checker: 24/24 only. New bounded SymPy tools have regression and live integration checks, not a matched final grading benchmark. |
 | Hints before unaided success | At least 20% fewer than B1 | Not measured in a matched current tutoring study. |
 | Attempts before independent success | At least 15% fewer than B1 | Not measured. |
 | Later assessment | At least 10 points above B1 on a predefined scale | Not measured; assessment scale must be frozen first. |
@@ -355,15 +355,15 @@ These are the stakeholder-agreed targets from [Milestone 2, page 2](docs/assessm
 | Attributed learner steps | The inequality answer reconstructed intermediate steps as if the learner had supplied them, although the prompt supplied only a final answer. See [output and traces](docs/evidence/revamp-smoke/inequalities.json). | Correct mathematics can coexist with unsupported learner claims. Skills now request explicit separation of supplied work, illustrative reconstruction, and inferred causes; broader evaluation remains necessary. |
 | Raw reasoning/control fragments | Representative model outputs include material before `</think>`. The React reading view filters it; raw outputs retain it. | Presentation filtering is not a demonstrated runtime elimination of leakage. |
 
-Other boundaries: the current agent can make incorrect explanations; a shell calculation is not an authoritative grading API; no student learning benefit has been measured. API request/task history is process-local. The shell tool's command checks and environment filtering are defense in depth, not a filesystem/container sandbox. External search can fail or vary. A future mathematics checker must validate input and return an explicit inconclusive/ungraded state when it cannot establish a verdict.
+Other boundaries: the current agent can make incorrect explanations; a shell calculation is not an authoritative grading API; no student learning benefit has been measured. API request/task history is process-local. The shell tool's command checks and environment filtering are defense in depth, not a filesystem/container sandbox. External search can fail or vary. The bounded SymPy tools validate inputs and return explicit ungraded states when a verdict cannot be established. They verify the supplied mathematical specification; word-problem translation, reasoning steps, units and learner mastery require separate evidence.
 
 ## Verification
 
-The current review passed **101 selected skill/authority/budget/Supervisor tests**, **three existing frontend helper tests**, the React production build, and frontend formatting checks. Twelve mathematics skills also loaded through the production Second Brain/Worker skill interfaces with valid metadata and related links. Live requests confirmed tool use and final responses; these checks are separate from the historical evaluation tables.
+The earlier UI review passed 101 selected backend checks, three frontend helper tests, the React production build and formatting checks. The current selected backend suite passes **381 tests**, including mathematical correctness, completeness, conventions, malformed-input, process timeout/cancellation, MCP argument validation and authorization checks; [test summary](docs/evidence/sympy-regression-summary.json). Actual MCP transport checks cover all six tools; [recorded results](docs/evidence/sympy-mcp-verification.json) retain inputs and mathematical evidence. See the [verification guide](docs/sympy-verification.md) for the current test command and agent checks. These are implementation checks, separate from the historical evaluation tables and a controlled tutoring study.
 
 ```bash
 source .venv/bin/activate
-python -m pytest -q tests/test_skill_runtime.py tests/test_supervisor_skills.py tests/test_tool_grants.py tests/test_execution_budget.py
+python -m pytest -q tests/test_math_verification.py tests/test_skill_runtime.py tests/test_supervisor_skills.py tests/test_tool_grants.py tests/test_execution_budget.py tests/test_worker_tool_authority.py
 npm --prefix frontend test
 npm --prefix frontend run build
 npm --prefix frontend run format:check
@@ -382,6 +382,7 @@ The selected tests are local/mocked checks. Other tests can call live providers,
 | [tasks/](tasks/), [worker/](worker/) | Task state, execution, model clients, skill loading, tool budgets |
 | [second_brain/](second_brain/), [vault/](vault/) | Canonical skill discovery, methodologies, and local memory scaffolding |
 | [tool_grants/](tool_grants/), [mcp_server/](mcp_server/) | Domain-to-tool authority and execution tools |
+| [math_verification/](math_verification/) | Validated mathematical specifications, bounded AST parser and isolated SymPy checks |
 | [observability/](observability/) | Events, redaction, projections, and sinks |
 | [learning/](learning/) | Evaluators, workload/candidate infrastructure, policies, stored results |
 | [tests/](tests/) | Runtime and integration verification |

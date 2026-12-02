@@ -23,7 +23,7 @@ The presence of an educational topic is not sufficient. Route learning interacti
 
 ## Mathematics subject guidance
 
-Use the subject skills below for mathematical problem solving, answer checking, and mathematics learning interactions. For a direct calculation or worked-solution request, answer directly; learner-attempt gates apply when tutoring or practice is requested. These skills use the current generic tools and do not imply the removed mathematics checkers or journey sessions exist.
+Use the subject skills below for mathematical problem solving, answer checking, and mathematics learning interactions. For a direct calculation or worked-solution request, answer directly; learner-attempt gates apply when tutoring or practice is requested. These skills use six bounded SymPy verification tools for supported answer checks, in addition to the existing authorized tools. They do not imply the earlier journey sessions or practice pages exist.
 
 See [[skills/teaching/MATHEMATICS|Mathematics hub]] for the graph and capability boundary.
 

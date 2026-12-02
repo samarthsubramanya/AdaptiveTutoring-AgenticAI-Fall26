@@ -29,8 +29,8 @@ Mathematics subject guidance restored from the earlier learning studio and adapt
 
 ## What is available
 
-The runtime discovers the teaching domain from REGISTRY.md, the Worker sees these entries in DOMAIN.md, and get_skill resolves the canonical ID and validated metadata. The model receives the selected methodology lazily; Obsidian links alone do not activate it. Existing teaching tool grants permit generic shell and web-search execution. Standard-library numeric checks can use shell without reinstating a dedicated mathematics package.
+The runtime discovers the teaching domain from REGISTRY.md, the Worker sees these entries in DOMAIN.md, and get_skill resolves the canonical ID and validated metadata. The model receives the selected methodology lazily; Obsidian links alone do not activate it. Teaching grants now explicitly include six bounded SymPy answer-verification tools alongside shell and web search. Subject skills select the corresponding verifier; skill loading itself grants no authority. See [verification scope and tool contracts](../../../../docs/sympy-verification.md).
 
 ## What the notes do not restore
 
-The earlier subject-specific mathematics MCP tools, deterministic grading endpoints, server-owned adaptive journey state, learner profile UI, and Probability Lab UI were removed in the revamp. These notes do not recreate those capabilities. Guidance can improve consistency of reasoning, assumptions, and hints when it is loaded, but this is not evidence of improved accuracy or student learning. Independent requests do not automatically become a persistent interactive tutoring session.
+The new bounded MCP tools restore supported answer verification through the current tool architecture. They do not restore the earlier API names, server-owned adaptive journey state, learner profile UI or Probability Lab UI. Guidance can improve consistency of reasoning, assumptions, and hints when it is loaded, but this is not evidence of improved accuracy or student learning. Independent requests do not automatically become a persistent interactive tutoring session.

@@ -6,6 +6,8 @@ The identifiers below are the MCP runtime's tool names, registered in
     web_search
     sql_executor
     shell
+    verify_symbolic_answer, verify_inequality_answer, verify_statistics_answer
+    verify_linear_system_answer, verify_geometry_answer, verify_probability_answer
 
 A tool id is an authority boundary, so it must match the runtime
 exactly. There is no alias table, no fuzzy matching, and no fallback
@@ -44,10 +46,13 @@ TRUSTED_DOMAIN_GRANTS: tuple[DomainGrant, ...] = (
         domain="data",
         tools=frozenset({"sql_executor"}),
     ),
-    # Web search + terminal / shell capability.
+    # Existing teaching tools plus explicit bounded mathematics verification.
     DomainGrant(
         domain="teaching",
-        tools=frozenset({"web_search", "shell"}),
+        tools=frozenset({"web_search", "shell", "verify_symbolic_answer",
+                         "verify_inequality_answer", "verify_statistics_answer",
+                         "verify_linear_system_answer", "verify_geometry_answer",
+                         "verify_probability_answer"}),
     ),
 )
 

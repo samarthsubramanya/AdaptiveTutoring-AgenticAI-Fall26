@@ -32,11 +32,15 @@ related:
 
 These are model-facing teaching instructions, not a replacement for the removed journey engine. A request for a direct worked solution should receive that solution with checks, rather than being forced into a practice dialogue. When tutoring is requested, maintain the learner's cognitive work and explicitly request their response before progressing.
 
+## SymPy verification
+
+Before judging a supported learner answer, use the matching bounded verifier described in `teaching.solution-checking`. Before offering a generated problem, independently verify your own proposed answer and label it as internal preparation, not a learner attempt. Do not reveal the tool’s expected answer prematurely during requested practice. This adds answer verification, not persistent sessions, automatic mastery or server-enforced hint gates.
+
 ## Execution and evidence
 
 Only attribute work the learner actually supplied to the learner. If only a final answer was supplied, label any intermediate steps you show as your own reconstruction, not "your work" or "the step you wrote". State a proposed error mechanism as a hypothesis unless their working demonstrates it.
 
-Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. The old subject-specific MCP checkers, predefined problem-bank API, and server-controlled journey API are not present in this revamp. No skill note alone restores them.
+Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. Bounded SymPy verification tools are available to authorized teaching Tasks. For a supported answer check, use the matching `verify_*_answer` tool rather than generating shell code. Preserve the confirmed problem, actual answer, convention and requested precision. Report its actual status: `correct`, `incorrect`, or `needs_form` are mathematical verdicts; `invalid_problem`, `invalid_input`, `unsupported`, `incomplete`, `unavailable`, `timeout`, and `inconclusive` remain ungraded. Tool evidence checks only the supplied mathematical specification, not the interpretation of a word problem, all reasoning steps, units, mastery or learning gains. Predefined problem-bank and server-controlled journey APIs remain absent.
 
 Pair one subject skill with a teaching method only when the learner's request needs it. Related links are discovery hints, not a requirement to load every note. Do not claim improved learning outcomes without a separate evaluation.
 

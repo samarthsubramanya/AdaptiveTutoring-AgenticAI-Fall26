@@ -38,3 +38,6 @@ PyYAML==6.0.3
 # --- Tests ---
 pytest==9.1.1
 pytest-asyncio==1.4.0
+
+# --- Isolated deterministic mathematics verification ---
+sympy==1.14.0

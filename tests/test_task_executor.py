@@ -20,6 +20,7 @@ from tasks.request import Request
 from tasks.task import Task, TaskStatus
 from tasks.task_executor import TaskExecutor
 from tool_grants.registry import TrustedDomainGrants
+from mcp_server.tools.math_verification import MATH_TOOL_NAMES
 from worker.message import (
     WORKER_TASK_RESULT_RESPONSE_FORMAT,
     WorkerTaskResult,
@@ -310,6 +311,23 @@ async def test_worker_failure_becomes_failed_outcome(
 # --------------------------------------------------------------------
 # Authority comes from TaskState
 # --------------------------------------------------------------------
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("domain", ["teaching", "research", "coding", "data"])
+async def test_math_tools_follow_task_authority(monkeypatch, domain):
+    factory = AgentFactory([FakeAgent()])
+    executor = make_executor(
+        monkeypatch, factory,
+        tool_client=FakeToolClient({"shell", "web_search", "sql_executor", *MATH_TOOL_NAMES}),
+    )
+    outcome = await executor.execute(
+        make_task(domains=(domain,)), make_state(domains=(domain,)),
+    )
+    assert outcome.status is TaskStatus.COMPLETED
+    allowed = factory.calls[0]["allowed_tools"]
+    assert allowed == {"get_skill", *TrustedDomainGrants().tools_for_domain(domain)}
+    assert (MATH_TOOL_NAMES <= allowed) is (domain == "teaching")
 
 
 @pytest.mark.asyncio

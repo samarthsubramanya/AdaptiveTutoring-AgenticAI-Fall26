@@ -1,7 +1,7 @@
 """Tests for Trusted Domain Tool Grants.
 
 Assertions use the exact MCP runtime tool identifiers registered in
-``mcp_server/server.py``: web_search, sql_executor, shell.
+``mcp_server/server.py``: generic tools and bounded mathematics verifiers.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import pytest
 from mcp_server.tools.shell import shell
 from mcp_server.tools.sql_executor import sql_executor
 from mcp_server.tools.web_search import web_search
+from mcp_server.tools.math_verification import MATH_TOOL_NAMES
 from tool_grants.models import DomainGrant
 from tool_grants.registry import (
     TRUSTED_DOMAIN_GRANTS,
@@ -23,6 +24,7 @@ RUNTIME_TOOL_IDS = frozenset(
         web_search.__name__,
         sql_executor.__name__,
         shell.__name__,
+        *MATH_TOOL_NAMES,
     }
 )
 
@@ -38,7 +40,7 @@ def test_grant_table_uses_exact_runtime_tool_ids(
     """Grant identifiers come from the MCP runtime, not filenames."""
 
     assert RUNTIME_TOOL_IDS == frozenset(
-        {"web_search", "sql_executor", "shell"}
+        {"web_search", "sql_executor", "shell", *MATH_TOOL_NAMES}
     )
 
     configured = {
@@ -56,7 +58,7 @@ def test_grant_table_uses_exact_runtime_tool_ids(
         ("coding", {"shell"}),
         ("research", {"web_search"}),
         ("data", {"sql_executor"}),
-        ("teaching", {"web_search", "shell"}),
+        ("teaching", {"web_search", "shell", *MATH_TOOL_NAMES}),
     ],
 )
 def test_known_domain_returns_exact_tools(
@@ -76,6 +78,7 @@ def test_known_domain_returns_exact_tools(
         ("web_search", {"research", "teaching"}),
         ("shell", {"coding", "teaching"}),
         ("sql_executor", {"data"}),
+        *((name, {"teaching"}) for name in sorted(MATH_TOOL_NAMES)),
     ],
 )
 def test_known_tool_returns_exact_trusted_domains(
@@ -114,14 +117,14 @@ def test_unknown_tool_grants_nothing(
 def test_capability_policy_matches_the_intended_grants(
     grants: TrustedDomainGrants,
 ) -> None:
-    """coding=shell, research=web, data=sql, teaching=web+shell."""
+    """coding=shell, research=web, data=sql, teaching=web+shell+explicit mathematics verifiers."""
 
     assert "shell" in grants.tools_for_domain("coding")
     assert "web_search" in grants.tools_for_domain("research")
     assert "sql_executor" in grants.tools_for_domain("data")
 
     assert grants.tools_for_domain("teaching") == frozenset(
-        {"web_search", "shell"}
+        {"web_search", "shell", *MATH_TOOL_NAMES}
     )
 
 

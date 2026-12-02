@@ -146,7 +146,8 @@ def make_worker(
 
 
 @pytest.mark.asyncio
-async def test_unauthorized_tool_is_rejected_before_dispatch() -> None:
+@pytest.mark.parametrize("tool_name", ["shell", "verify_statistics_answer"])
+async def test_unauthorized_tool_is_rejected_before_dispatch(tool_name: str) -> None:
     trace = RecordingTrace()
 
     worker = make_worker(
@@ -155,7 +156,7 @@ async def test_unauthorized_tool_is_rejected_before_dispatch() -> None:
                 tool_calls=[
                     tool_call(
                         "call-1",
-                        "shell",
+                        tool_name,
                         {"command": "echo hi"},
                     )
                 ]
@@ -207,7 +208,7 @@ async def test_unauthorized_tool_is_rejected_before_dispatch() -> None:
 
     assert len(failed) == 1
     assert failed[0]["error"] == "unauthorized_tool"
-    assert failed[0]["tool_name"] == "shell"
+    assert failed[0]["tool_name"] == tool_name
     assert "arguments" not in failed[0]
     assert "arguments_raw" not in failed[0]
 

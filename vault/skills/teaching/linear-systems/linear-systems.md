@@ -27,11 +27,15 @@ related:
 
 For `2*x+y=7`, `x-y=2`, the pair `(3,1)` satisfies both. For `x+y=2`, `2*x+2*y=5`, no solution exists. Standard-library `Fraction` arithmetic is sufficient for rational 2x2 examples; no removed application endpoint is required.
 
+## SymPy verification
+
+Call `verify_linear_system_answer` with exactly two `{a,b,c}` dictionaries for `a*x+b*y=c`, using rational numeric strings. Submit `(x,y)`, `x=value,y=value`, `no solutions`, or `infinitely many solutions`. The tool substitutes unique pairs into both equations and checks rank for classification. A valid pair in a dependent system is `incomplete`, not the whole solution family; parametrized-family proofs remain unsupported.
+
 ## Execution and evidence
 
 Only attribute work the learner actually supplied to the learner. If only a final answer was supplied, label any intermediate steps you show as your own reconstruction, not "your work" or "the step you wrote". State a proposed error mechanism as a hypothesis unless their working demonstrates it.
 
-Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. The old subject-specific MCP checkers, predefined problem-bank API, and server-controlled journey API are not present in this revamp. No skill note alone restores them.
+Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. Bounded SymPy verification tools are available to authorized teaching Tasks. For a supported answer check, use the matching `verify_*_answer` tool rather than generating shell code. Preserve the confirmed problem, actual answer, convention and requested precision. Report its actual status: `correct`, `incorrect`, or `needs_form` are mathematical verdicts; `invalid_problem`, `invalid_input`, `unsupported`, `incomplete`, `unavailable`, `timeout`, and `inconclusive` remain ungraded. Tool evidence checks only the supplied mathematical specification, not the interpretation of a word problem, all reasoning steps, units, mastery or learning gains. Predefined problem-bank and server-controlled journey APIs remain absent.
 
 Pair one subject skill with a teaching method only when the learner's request needs it. Related links are discovery hints, not a requirement to load every note. Do not claim improved learning outcomes without a separate evaluation.
 

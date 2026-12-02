@@ -37,11 +37,15 @@ print({'seed': 598, 'trials': trials, 'event': 'even on a fair six-sided die',
 
 This is an optional tool calculation, not a restored Probability Lab UI or a claim about measured student learning. Do not run arbitrary learner-supplied programs.
 
+## SymPy verification
+
+After confirming equally likely elementary outcomes and the event counts, call `verify_probability_answer(favorable=<integer>, total=<integer>, answer=<proposed probability>)`. It verifies the exact ratio, not the correctness of counting, independence or a probability model. Only set `decimal_places` for explicitly requested rounding. Simulation remains a separate optional shell calculation; do not use a simulation to assert an exact probability.
+
 ## Execution and evidence
 
 Only attribute work the learner actually supplied to the learner. If only a final answer was supplied, label any intermediate steps you show as your own reconstruction, not "your work" or "the step you wrote". State a proposed error mechanism as a hypothesis unless their working demonstrates it.
 
-Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. The old subject-specific MCP checkers, predefined problem-bank API, and server-controlled journey API are not present in this revamp. No skill note alone restores them.
+Use this methodology only within the Task's authorized `teaching` domain. Loading it adds no tool permissions. Use the available, authorized tools only when needed, and report actual tool output rather than claiming a check ran. Bounded SymPy verification tools are available to authorized teaching Tasks. For a supported answer check, use the matching `verify_*_answer` tool rather than generating shell code. Preserve the confirmed problem, actual answer, convention and requested precision. Report its actual status: `correct`, `incorrect`, or `needs_form` are mathematical verdicts; `invalid_problem`, `invalid_input`, `unsupported`, `incomplete`, `unavailable`, `timeout`, and `inconclusive` remain ungraded. Tool evidence checks only the supplied mathematical specification, not the interpretation of a word problem, all reasoning steps, units, mastery or learning gains. Predefined problem-bank and server-controlled journey APIs remain absent.
 
 Pair one subject skill with a teaching method only when the learner's request needs it. Related links are discovery hints, not a requirement to load every note. Do not claim improved learning outcomes without a separate evaluation.
 
